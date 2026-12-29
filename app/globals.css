@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+:root {
+  --ink: #15181d;
+  --panel: #ffffff;
+  --muted: #565d66;
+  --accent: #0f766e;
+  --accent-soft: #e6f4f1;
+  --line: #e3e6e1;
+  --bg: #fafaf8;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: #99f6e4; color: #15181d; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.font-mono { font-family: var(--font-mono), ui-monospace, monospace; }
+
+/* Scroll progress bar in the sticky nav */
+.scroll-progress {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  will-change: transform;
+}
+header[data-scrolled="true"] {
+  box-shadow: 0 12px 32px rgba(21, 24, 29, 0.08);
+}
+.nav-link { position: relative; padding-block: 4px; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after { transform: scaleX(1); }
+.nav-link[data-active="true"] { color: var(--ink); font-weight: 500; }
+
+/* Buttons: lift, shadow and a soft sheen sweep on hover */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease,
+    background-color 0.25s ease, border-color 0.25s ease;
+  will-change: transform;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(21, 24, 29, 0.14); }
+.btn:active { transform: translateY(0); box-shadow: none; }
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+.btn:hover::after { transform: translateX(120%); }
+
+/* Cards lift gently and pick up the accent on the border */
+.lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  will-change: transform;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  border-color: rgba(15, 118, 110, 0.45);
+  box-shadow: 0 18px 40px rgba(21, 24, 29, 0.1);
+}
+
+/* Project rows: background wash and title slide on hover */
+.case-row { transition: background-color 0.3s ease, border-color 0.3s ease; }
+.case-row:hover { background-color: #ffffff; }
+.case-row .case-title { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease; }
+.case-row:hover .case-title { transform: translateX(6px); color: var(--accent); }
+.case-row .case-metric { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease; }
+.case-row:hover .case-metric { transform: translateY(-2px); background-color: var(--accent-soft); }
+.case-point { opacity: 0; transform: translateY(8px); }
+.case-open .case-point {
+  animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--i) * 70ms + 120ms);
+}
+.stack-chip { transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease; }
+.stack-chip:hover { transform: translateY(-2px); background-color: var(--accent-soft); color: var(--accent); }
+
+/* Skill items stagger in when a tab opens */
+@keyframes riseIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.tab-panel { animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.skill-item {
+  opacity: 0;
+  animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--i) * 45ms);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+.skill-item:hover { transform: translateY(-2px); background-color: var(--accent-soft); }
+.tab-btn { transition: transform 0.25s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+.tab-btn:hover { transform: translateY(-1px); }
+
+/* Hero decoration: soft colour fields that drift with parallax */
+.hero-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  pointer-events: none;
+  will-change: transform;
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+.float-chip { animation: floaty 5.5s ease-in-out infinite; box-shadow: 0 12px 28px rgba(21, 24, 29, 0.1); }
+.float-chip-late { animation-delay: 1.4s; }
+
+/* Section label rule that grows as the section arrives */
+.section-rule {
+  display: block;
+  height: 2px;
+  width: 44px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+}
+
+/* Career timeline: a line that fills while you scroll, dots on each role */
+.timeline-line {
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--line);
+}
+.timeline-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+}
+.timeline-dot {
+  position: absolute;
+  left: 0;
+  top: 34px;
+  height: 12px;
+  width: 12px;
+  border-radius: 9999px;
+  border: 2px solid var(--bg);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Stat numbers sit on cards that respond to hover */
+.stat-card { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease; }
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(15, 118, 110, 0.45);
+  box-shadow: 0 16px 36px rgba(21, 24, 29, 0.09);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+  .case-point, .skill-item { opacity: 1; transform: none; }
+  .scroll-progress { transform: scaleX(1); }
+  .timeline-fill { transform: scaleY(1); }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; color: #111; }
+}
