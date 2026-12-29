@@ -265,14 +265,14 @@ export function ExpertiseTabs() {
   const tab = expertise[active];
   return (
     <div data-reveal>
-      <div role="tablist" aria-label="Expertise areas" className="flex flex-wrap gap-2">
+      <div role="tablist" aria-label="Expertise areas" className="tab-scroll -mx-4 flex gap-2 overflow-x-auto px-4 sm:-mx-6 sm:px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {expertise.map((e, i) => (
           <button
             key={e.key}
             role="tab"
             aria-selected={active === i}
             onClick={() => setActive(i)}
-            className={`tab-btn rounded-full px-5 py-2.5 text-sm font-medium ${
+            className={`tab-btn inline-flex shrink-0 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium ${
               active === i
                 ? "bg-[var(--ink)] text-white shadow-[0_10px_24px_rgba(21,24,29,0.18)]"
                 : "border border-[var(--line)] bg-white text-[var(--muted)] hover:border-[rgba(15,118,110,0.45)] hover:text-[var(--ink)]"
@@ -315,11 +315,36 @@ export function CopyEmail() {
         if (timer.current) clearTimeout(timer.current);
         timer.current = setTimeout(() => setCopied(false), 2200);
       }}
-      className="btn inline-flex items-center gap-2 rounded-lg border border-[var(--line)] bg-white px-5 py-3 text-sm font-medium hover:border-[#b9beb9]"
+      className="btn inline-flex max-w-full flex-wrap items-center gap-2 break-all rounded-lg text-left border border-[var(--line)] bg-white px-5 py-3 text-sm font-medium hover:border-[#b9beb9]"
       aria-live="polite"
     >
       {copied ? "Email copied" : profile.email}
       <span className="text-[var(--muted)]">(copy)</span>
     </button>
+  );
+}
+
+
+export function MobileNav() {
+  const [open, setOpen] = useState(false);
+  const links = [["Work", "#work"], ["Skills", "#expertise"], ["Experience", "#timeline"], ["About", "#about"], ["Resume", "/resume"], ["Contact", "#contact"]];
+  return (
+    <div className="md:hidden">
+      <button type="button" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}
+        onClick={() => setOpen(!open)}
+        className="btn flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--line)] bg-white text-xl leading-none">
+        {open ? "×" : "☰"}
+      </button>
+      {open ? (
+        <nav aria-label="Mobile" className="mobile-menu absolute inset-x-4 top-[calc(100%+8px)] rounded-2xl border border-[var(--line)] bg-white p-2 shadow-[0_24px_50px_rgba(16,24,40,0.16)]">
+          {links.map(([label, href]) => (
+            <a key={href} href={href} onClick={() => setOpen(false)}
+              className="rounded-xl px-4 text-base font-medium text-[var(--ink)] hover:bg-[var(--accent-soft)]">
+              {label}
+            </a>
+          ))}
+        </nav>
+      ) : null}
+    </div>
   );
 }

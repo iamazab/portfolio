@@ -6,13 +6,15 @@
 }
 
 :root {
-  --ink: #15181d;
+  --ink: #101828;
   --panel: #ffffff;
-  --muted: #565d66;
-  --accent: #0f766e;
-  --accent-soft: #e6f4f1;
-  --line: #e3e6e1;
-  --bg: #fafaf8;
+  --muted: #475467;
+  --accent: #0b6e63;
+  --accent-strong: #084f47;
+  --accent-soft: #e3f2ef;
+  --warm: #f5eedd;
+  --line: #e2e5e0;
+  --bg: #f7f7f4;
 }
 
 html { scroll-behavior: smooth; }
@@ -21,7 +23,7 @@ body {
   color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 ::selection { background: #99f6e4; color: #15181d; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
@@ -192,4 +194,21 @@ header[data-scrolled="true"] {
 @media print {
   .no-print { display: none !important; }
   body { background: #fff; color: #111; }
+}
+
+/* Responsive foundation: fluid type, safe gutters, real tap targets */
+img, svg, canvas { max-width: 100%; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.btn, .tab-btn { min-height: 44px; align-items: center; justify-content: center; }
+.nav-link { min-height: 44px; display: inline-flex; align-items: center; }
+.tab-scroll { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tab-scroll::-webkit-scrollbar { display: none; }
+.mobile-menu { animation: riseIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.mobile-menu a { min-height: 48px; display: flex; align-items: center; }
+@media (hover: none) {
+  .lift:hover, .stat-card:hover, .btn:hover { transform: none; box-shadow: none; }
+  .case-row:hover .case-title { transform: none; }
+}
+@media (max-width: 380px) {
+  .float-chip { font-size: 11px; padding: 6px 10px; }
 }
