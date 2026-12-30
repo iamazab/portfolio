@@ -13,13 +13,14 @@ export const profile = {
 export const stats = [
   { value: 140, suffix: "+", label: "Tools built into one marketing product" },
   { value: 25, suffix: "+", label: "AI tools built for a hiring platform" },
-  { value: 60, suffix: "%", label: "Faster API responses at RocketDevs, up to" },
+  { value: 60, suffix: "%", label: "Faster API responses at RocketDevs (up to)" },
   { value: 40, suffix: "%+", label: "Faster server response on Hivemind's busiest pages" },
 ];
 
 export const cases = [
   {
     id: "01",
+    plate: "approval",
     title: "Hiring tools for AI agents",
     org: "Hivemind AI",
     period: "2025 to present",
@@ -38,6 +39,7 @@ export const cases = [
   },
   {
     id: "02",
+    plate: "sources",
     title: "One place for marketing data",
     org: "RocketDevs",
     period: "2023 to 2025",
@@ -56,6 +58,7 @@ export const cases = [
   },
   {
     id: "03",
+    plate: "voice",
     title: "Interviews run by voice AI",
     org: "Hivemind AI",
     period: "2025 to present",
@@ -75,6 +78,7 @@ export const cases = [
   },
   {
     id: "04",
+    plate: "booking",
     title: "Booking and payments for creators",
     org: "Creatorfy and Bit68",
     period: "2022 to 2024",

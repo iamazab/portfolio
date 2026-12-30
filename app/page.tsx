@@ -1,217 +1,254 @@
-import Link from "next/link";
-import { cases, expertise, principles, profile, stats, timeline } from "@/lib/data";
-import { MotionRoot } from "@/components/MotionRoot";
-import { SiteHeader } from "@/components/SiteHeader";
-import { BottomTabs } from "@/components/BottomTabs";
+import type { Metadata } from "next";
+import { cases, expertise, profile, stats, timeline } from "@/lib/data";
+import { plates, type PlateId } from "@/components/Plates";
+import { MobileApp } from "@/components/MobileApp";
+import { Reveal } from "@/components/Reveal";
 import { CopyEmail } from "@/components/CopyEmail";
 import { ArrowUpRight } from "@/components/icons";
 
-function SectionHead({ title, lede }: { title: string; lede?: string }) {
+export const metadata: Metadata = {
+  title: "Mohamed Azab, Senior Software Engineer",
+  description:
+    "Mohamed Azab builds the layer between AI models and real systems: MCP servers with 140+ typed tools, a voice AI hiring platform used by enterprise clients, and production TypeScript products.",
+  alternates: { canonical: "/" },
+};
+
+const facts: [string, string][] = [
+  ["Based in", "Cairo, Egypt"],
+  ["Working", "Remote, worldwide"],
+  ["Education", "B.Sc. Computer Science, Menofia University"],
+  ["Languages", "Arabic (native), English (professional), French and Spanish (elementary)"],
+  ["Certifications", "Udacity React and Web Development, 2022"],
+];
+
+function Plate({ id }: { id: PlateId }) {
+  const C = plates[id];
   return (
-    <header className="section-head" data-reveal>
-      <h2 className="section-title">{title}</h2>
-      {lede ? <p className="section-lede">{lede}</p> : null}
-    </header>
+    <div className="plate">
+      <C />
+    </div>
   );
 }
 
 export default function Home() {
   return (
     <>
-      <MotionRoot />
-      <a href="#work" className="sr-only focus:not-sr-only focus:rounded-full focus:bg-[var(--accent)] focus:px-5 focus:py-3 focus:text-[var(--accent-ink)]">
-        Skip to work
-      </a>
-
-      <SiteHeader />
-
-      <main id="top">
-        {/* ---------------- hero ---------------- */}
-        <section className="hero relative overflow-clip">
-          <div aria-hidden className="hero-glow" />
-          <div className="shell relative">
-            <p className="mono flex items-center gap-2.5">
-              <span className="live" aria-hidden />
-              Available for remote work
-            </p>
-            <h1 className="hero-title display mt-5">I build AI products that work in the real world.</h1>
-            <p className="hero-lede">
-              I am Mohamed Azab, a senior software engineer in Cairo. For four years I have built products for hiring teams,
-              marketing teams and online businesses.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#work" className="btn btn-solid">
-                See my work
-              </a>
-              <a href="#contact" className="btn btn-ghost">
-                Email me
-              </a>
-            </div>
-
-            <dl className="stats">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <dd className="stat-num">
-                    {s.value}
-                    <span className="suffix">{s.suffix}</span>
-                  </dd>
-                  <dt className="stat-label">{s.label}</dt>
-                </div>
-              ))}
-            </dl>
+      <div className="desk">
+        <header className="desk-head">
+          <div className="shell bar">
+            <span className="mark">MA</span>
+            <span className="wordmark">Mohamed Azab</span>
+            <nav className="desk-nav">
+              <a href="#work">Work</a>
+              <a href="#skills">Skills</a>
+              <a href="#experience">Experience</a>
+              <a href="#about">About</a>
+              <a href="#contact">Contact</a>
+            </nav>
+            <a className="btn btn-ghost btn-sm" href="/resume">
+              Resume
+              <ArrowUpRight width={15} height={15} />
+            </a>
           </div>
-        </section>
+        </header>
 
-        {/* ---------------- work ---------------- */}
-        <section id="work" className="band band-alt scroll-mt-20">
-          <div className="shell">
-            <SectionHead title="Work" lede="Four projects, what each one does, and the result." />
+        <main className="shell">
+          {/* hero */}
+          <section className="hero">
             <div>
+              <p className="eyebrow mono">
+                <i />
+                Available for remote work
+              </p>
+              <h1 className="display">
+                I build AI products that work in the <em>real world.</em>
+              </h1>
+              <p className="lede">
+                Senior software engineer in Cairo. For four years I have built products for hiring teams, marketing teams and online
+                businesses.
+              </p>
+              <div className="hero-actions">
+                <a className="btn btn-solid" href="#work">
+                  See my work
+                </a>
+                <a className="btn btn-ghost" href={`mailto:${profile.email}`}>
+                  Email me
+                </a>
+              </div>
+            </div>
+            <div data-reveal>
+              <Plate id="approval" />
+              <div className="plate-cap" style={{ borderTop: "0" }}>
+                <span className="mono">Fig. 01</span>
+                <span className="mono">Approval gate · Hivemind AI</span>
+              </div>
+            </div>
+          </section>
+
+          {/* figures */}
+          <section className="figures" aria-label="Numbers">
+            {stats.map((s) => (
+              <div className="figure" key={s.label}>
+                <b>
+                  {s.value}
+                  <i>{s.suffix}</i>
+                </b>
+                <p>{s.label}</p>
+              </div>
+            ))}
+          </section>
+
+          {/* work */}
+          <section className="section" id="work">
+            <div className="section-head">
+              <div>
+                <h2 className="h2">Four projects, and what each one does.</h2>
+                <p className="lede" style={{ marginTop: 14 }}>
+                  Most of this runs inside company systems, so the drawings show how each piece fits together rather than screenshots.
+                </p>
+              </div>
+            </div>
+
+            <div className="work-grid">
               {cases.map((c) => (
-                <article key={c.id} className="case" data-reveal>
-                  <h3 className="case-title">{c.title}</h3>
-                  <p className="case-meta mono">
-                    {c.org} · {c.period}
-                  </p>
-                  <p className="case-summary">{c.headline}</p>
-                  <p className="case-result">
-                    Result: <strong>{c.metric}</strong>
-                  </p>
-                  <p className="case-stack">{c.stack.join(" · ")}</p>
+                <article className="case" key={c.id} data-reveal>
+                  <div className="case-plate">
+                    <Plate id={c.plate as PlateId} />
+                  </div>
+                  <div className="case-body">
+                    <p className="case-meta mono">
+                      <i className="rule" />
+                      {c.org} · {c.period}
+                    </p>
+                    <h3 className="h3">{c.title}</h3>
+                    <p className="case-summary">{c.headline}</p>
+                    <p className="case-result">
+                      <span className="mono">Result</span>
+                      {c.metric}
+                    </p>
+                    <p className="case-stack mono">{c.stack.join(" · ")}</p>
+                  </div>
                 </article>
               ))}
             </div>
-            <p className="prose mt-8 !text-[15.5px]">
-              Most of this work is in private company repositories. Public code, including this site, is on{" "}
-              <a href={profile.github} target="_blank" rel="noreferrer" className="underline">
-                github.com/iamazab
-              </a>
-              .
-            </p>
-          </div>
-        </section>
+          </section>
 
-        {/* ---------------- skills ---------------- */}
-        <section id="skills" className="band scroll-mt-20">
-          <div className="shell">
-            <SectionHead title="Skills" lede="What I work with, grouped by area." />
-            <div className="groups">
-              {expertise.map((group) => (
-                <article key={group.key} className="group" data-reveal>
-                  <h3 className="group-title">{group.label}</h3>
-                  <p className="group-body">{group.blurb}</p>
-                  <p className="group-list">{group.items.join(", ")}</p>
+          {/* skills */}
+          <section className="section" id="skills">
+            <div className="section-head">
+              <h2 className="h2">What I work with.</h2>
+              <p className="lede">Four areas, and the tools inside each. Everything listed here is in production work, not side projects.</p>
+            </div>
+            <div className="skills-grid">
+              {expertise.map((g) => (
+                <article className="skill" key={g.key} data-reveal>
+                  <h3 className="h3">{g.label}</h3>
+                  <p>{g.blurb}</p>
+                  <ul>
+                    {g.items.map((i) => (
+                      <li key={i}>{i}</li>
+                    ))}
+                  </ul>
                 </article>
               ))}
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ---------------- experience ---------------- */}
-        <section id="experience" className="band band-alt scroll-mt-20">
-          <div className="shell">
-            <SectionHead title="Experience" lede="Where I have worked, most recent first." />
-            <ol>
+          {/* experience */}
+          <section className="section" id="experience">
+            <div className="section-head">
+              <h2 className="h2">Where I have worked.</h2>
+              <p className="lede">Most recent first. Four years across AI products, marketing data and creator tools.</p>
+            </div>
+            <ol className="rows">
               {timeline.map((t) => (
-                <li key={`${t.org}-${t.period}`} className="row" data-reveal>
+                <li className="row" key={`${t.org}-${t.period}`} data-reveal>
                   <p className="mono">{t.period}</p>
                   <div>
                     <h3 className="row-role">
-                      {t.role} <span className="row-org">at {t.org}</span>
+                      {t.role} <span>at {t.org}</span>
                     </h3>
-                    <p className="mono mt-1 !text-[11.5px]">{t.place}</p>
                     <p className="row-text">{t.text}</p>
                   </div>
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
+          </section>
 
-        {/* ---------------- about ---------------- */}
-        <section id="about" className="band scroll-mt-20">
-          <div className="shell">
-            <SectionHead title="About" />
-            <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-20">
+          {/* about */}
+          <section className="section" id="about">
+            <div className="section-head">
+              <h2 className="h2">About.</h2>
+              <p className="lede">The short version, and the details a client usually asks for.</p>
+            </div>
+            <div className="about-grid">
               <div data-reveal>
-                <p className="prose">
-                  Most people call me Max. I am a senior software engineer at Hivemind AI, where I work on an AI hiring
-                  platform and the tools its agents use. Before that, close to two years on marketing data at RocketDevs,
-                  and before that I built booking, payments and dashboards for a creator platform.
+                <p className="body">
+                  Most people call me Max. I am a senior software engineer at Hivemind AI, where I work on an AI hiring platform and the tools
+                  its agents use. Before that, close to two years on marketing data at RocketDevs, and before that I built booking, payments and
+                  dashboards for a creator platform.
                 </p>
-                <p className="prose mt-5">
-                  Most of my work sits between an AI model and the systems a company already runs on. I care about the
-                  boring parts that make it usable: clear limits, checked outputs, and a person approving anything that
-                  changes real data. I speak Arabic natively and English professionally.
+                <p className="body">
+                  Most of my work sits between an AI model and the systems a company already runs on. I care about the boring parts that make it
+                  usable: clear limits, checked outputs, and a person approving anything that changes real data.
                 </p>
-                <ul className="mt-9 grid gap-4 sm:grid-cols-2">
-                  {principles.map((p) => (
-                    <li key={p.title}>
-                      <h3 className="text-[16.5px] font-medium">{p.title}</h3>
-                      <p className="mt-1.5 text-[16px] leading-[1.6] text-[var(--ink-2)]">{p.text}</p>
-                    </li>
-                  ))}
-                </ul>
+                <div className="hero-actions" style={{ marginTop: 26 }}>
+                  <a className="btn btn-ghost" href="/resume">
+                    View my resume
+                    <ArrowUpRight width={15} height={15} />
+                  </a>
+                  <a className="btn btn-ghost" href={profile.linkedin} target="_blank" rel="noreferrer">
+                    LinkedIn
+                  </a>
+                </div>
               </div>
-
-              <aside data-reveal className="h-fit">
-                <dl className="facts">
-                  {[
-                    ["Based in", "Cairo, Egypt"],
-                    ["Working", "Remote, worldwide"],
-                    ["Education", "B.Sc. Computer Science, Menofia University"],
-                    ["Languages", "Arabic (native), English (professional), French and Spanish (elementary)"],
-                    ["Certifications", "Udacity React and Web Development, 2022"],
-                  ].map(([k, v]) => (
-                    <div key={k} className="fact">
-                      <dt className="mono">{k}</dt>
-                      <dd className="fact-value">{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <Link href="/resume" className="btn btn-ghost mt-7 w-full">
-                  View my resume
-                </Link>
-              </aside>
+              <dl className="facts" data-reveal>
+                {facts.map(([k, v]) => (
+                  <div className="fact" key={k}>
+                    <dt className="mono">{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ---------------- contact ---------------- */}
-        <section id="contact" className="band band-alt scroll-mt-20">
-          <div className="shell">
-            <SectionHead title="Contact" lede="The fastest way to reach me is email. I answer recruiters, hiring managers and clients directly." />
-            <div data-reveal>
-              <a href={`mailto:${profile.email}`} className="contact-mail">
-                {profile.email}
-              </a>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+          {/* contact */}
+          <section className="contact" id="contact">
+            <div className="contact-card" data-reveal>
+              <div>
+                <h2 className="h2">Let's talk.</h2>
+                <p className="lede" style={{ marginTop: 14 }}>
+                  The fastest way to reach me is email. I answer within a day, and I am open to remote work and to short projects.
+                </p>
+                <a className="mail" href={`mailto:${profile.email}`} style={{ display: "inline-block", marginTop: 22 }}>
+                  {profile.email}
+                </a>
+              </div>
+              <div className="contact-links">
+                <a className="btn btn-solid" href={`mailto:${profile.email}`}>
+                  Send an email
+                </a>
                 <CopyEmail />
-                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost">
-                  LinkedIn
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-                <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-ghost">
+                <a className="btn btn-ghost" href={profile.github} target="_blank" rel="noreferrer">
                   GitHub
-                  <ArrowUpRight className="h-4 w-4" />
+                  <ArrowUpRight width={15} height={15} />
                 </a>
               </div>
             </div>
-          </div>
-        </section>
-      </main>
+          </section>
 
-      <footer className="border-t border-[var(--line)] pb-28 md:pb-0">
-        <div className="shell flex flex-col items-start justify-between gap-3 py-8 text-[14px] text-[var(--ink-3)] sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Mohamed Azab, Cairo, Egypt</p>
-          <p className="mono">Next.js · TypeScript</p>
-          <a href="#top" className="inline-flex min-h-11 items-center text-[var(--ink-2)] hover:text-[var(--ink)]">
-            Back to top
-          </a>
-        </div>
-      </footer>
+          <footer className="foot">
+            <span className="mono">Mohamed Azab · Cairo, Egypt</span>
+            <span className="mono">Built with Next.js</span>
+          </footer>
+        </main>
+        <Reveal />
+      </div>
 
-      <BottomTabs />
+      <div className="app-shell">
+        <MobileApp />
+      </div>
     </>
   );
 }
