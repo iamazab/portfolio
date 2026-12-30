@@ -1,31 +1,34 @@
-import type { Metadata } from "next";
-import { cases, expertise, profile, stats, timeline } from "@/lib/data";
+import { cases, expertise, principles, profile, sections, stats, timeline } from "@/lib/data";
 import { plates, type PlateId } from "@/components/Plates";
+import { BandEdge } from "@/components/BandEdge";
+import { Starburst } from "@/components/Stickers";
 import { MobileApp } from "@/components/MobileApp";
-import { Reveal } from "@/components/Reveal";
-import { CopyEmail } from "@/components/CopyEmail";
-import { ArrowUpRight } from "@/components/icons";
 
-export const metadata: Metadata = {
-  title: "Mohamed Azab, Senior Software Engineer",
-  description:
-    "Mohamed Azab builds the layer between AI models and real systems: MCP servers with 140+ typed tools, a voice AI hiring platform used by enterprise clients, and production TypeScript products.",
-  alternates: { canonical: "/" },
-};
+const BAND = {
+  work: { cls: "band--copper", color: "var(--copper)", edge: 0 },
+  skills: { cls: "band--butter", color: "var(--butter)", edge: 1 },
+  about: { cls: "band--sky", color: "var(--sky)", edge: 2 },
+  contact: { cls: "band--navy", color: "var(--navy)", edge: 3 },
+} as const;
 
-const facts: [string, string][] = [
-  ["Based in", "Cairo, Egypt"],
-  ["Working", "Remote, worldwide"],
-  ["Education", "B.Sc. Computer Science, Menofia University"],
-  ["Languages", "Arabic (native), English (professional), French and Spanish (elementary)"],
-  ["Certifications", "Udacity React and Web Development, 2022"],
-];
-
-function Plate({ id }: { id: PlateId }) {
-  const C = plates[id];
+function BandHead({ id }: { id: keyof typeof BAND }) {
+  const s = sections.find((x) => x.id === id)!;
   return (
-    <div className="plate">
-      <C />
+    <div className="band-head">
+      <div className="band-title">
+        <span className="band-num">{s.num}</span>
+        <h2 className="band-label">{s.label}</h2>
+      </div>
+      <p className="band-note">{s.note}</p>
+    </div>
+  );
+}
+
+function Fig({ id }: { id: PlateId }) {
+  const Plate = plates[id];
+  return (
+    <div className="card-fig">
+      <Plate />
     </div>
   );
 }
@@ -34,216 +37,210 @@ export default function Home() {
   return (
     <>
       <div className="desk">
-        <header className="desk-head">
-          <div className="shell bar">
-            <span className="mark">MA</span>
-            <span className="wordmark">Mohamed Azab</span>
-            <nav className="desk-nav">
-              <a href="#work">Work</a>
-              <a href="#skills">Skills</a>
-              <a href="#experience">Experience</a>
-              <a href="#about">About</a>
-              <a href="#contact">Contact</a>
-            </nav>
-            <a className="btn btn-ghost btn-sm" href="/resume">
-              Resume
-              <ArrowUpRight width={15} height={15} />
-            </a>
+        <header className="bar">
+          <div className="bar-in">
+            <div className="bar-id">
+              <span className="bar-name">{profile.name}</span>
+              <span className="bar-sub mono">Senior software engineer / AI products</span>
+            </div>
+            <div className="bar-right">
+              <span className="stampbox mono">
+                <b>Portfolio index</b>
+                2026 / Cairo
+              </span>
+              <a className="btn btn--solid" href="/resume" target="_blank" rel="noreferrer">
+                Resume
+              </a>
+            </div>
           </div>
         </header>
 
-        <main className="shell">
-          {/* hero */}
-          <section className="hero">
-            <div>
-              <p className="eyebrow mono">
+        <main className="bands">
+          <section className={`band ${BAND.work.cls}`} id="work">
+            <BandEdge variant={BAND.work.edge} color={BAND.work.color} />
+            <div className="wrap">
+              <Starburst className="sticker sticker--ink" size={96} />
+              <BandHead id="work" />
+              <p className="lede lede--wide">
+                I build the part of an AI product that connects the model to the systems a company already
+                runs on, and I make sure a person stays in control of what it changes. Most of this runs
+                inside company systems, so each project is drawn rather than screenshotted.
+              </p>
+              <div className="stats">
+                {stats.map((s) => (
+                  <div className="stat" key={s.label}>
+                    <b>
+                      {s.value}
+                      {s.suffix}
+                    </b>
+                    <span>{s.label}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="cards">
+                {cases.map((c) => (
+                  <article className="card" key={c.id} id={`case-${c.id}`}>
+                    <Fig id={c.plate as PlateId} />
+                    <div className="card-body">
+                      <p className="card-meta">
+                        {c.id} / {c.org} / {c.period}
+                      </p>
+                      <h3>{c.title}</h3>
+                      <p>{c.headline}</p>
+                      <div className="card-result">
+                        <span className="card-meta">Result</span>
+                        <b>{c.metric}</b>
+                      </div>
+                      <div className="tags">
+                        {c.stack.map((t) => (
+                          <span key={t}>{t}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className={`band ${BAND.skills.cls}`} id="skills">
+            <BandEdge variant={BAND.skills.edge} color={BAND.skills.color} />
+            <div className="wrap">
+              <BandHead id="skills" />
+              <p className="lede lede--wide">
+                Four areas I work in most weeks, and the tools inside each one.
+              </p>
+              <div className="skill-grid" style={{ marginTop: 34 }}>
+                {expertise.map((g) => (
+                  <section className="skill" key={g.key}>
+                    <h3>{g.label}</h3>
+                    <p>{g.blurb}</p>
+                    <div className="chips">
+                      {g.items.map((i) => (
+                        <span key={i}>{i}</span>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className={`band ${BAND.about.cls}`} id="about">
+            <BandEdge variant={BAND.about.edge} color={BAND.about.color} />
+            <div className="wrap">
+              <BandHead id="about" />
+              <div className="about-grid">
+                <div className="about-text">
+                  <p>
+                    Most people call me Max. I am a senior software engineer at Hivemind AI, where I work on
+                    an AI hiring platform and the tools its agents use. Before that, close to two years on
+                    marketing data at RocketDevs, and before that I built booking, payments and dashboards
+                    for a creator platform.
+                  </p>
+                  <p>
+                    Most of my work sits between an AI model and the systems a company already runs on. I
+                    care about the boring parts that make it usable: clear limits, checked outputs, and a
+                    person approving anything that changes real data.
+                  </p>
+                </div>
+                <dl className="facts">
+                  <div className="fact">
+                    <dt>Based in</dt>
+                    <dd>Cairo, Egypt</dd>
+                  </div>
+                  <div className="fact">
+                    <dt>Working</dt>
+                    <dd>Remote, worldwide</dd>
+                  </div>
+                  <div className="fact">
+                    <dt>Education</dt>
+                    <dd>B.Sc. Computer Science, Menofia University</dd>
+                  </div>
+                  <div className="fact">
+                    <dt>Languages</dt>
+                    <dd>Arabic (native), English (professional), French and Spanish (elementary)</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="sub-head">
+                <h3>Experience</h3>
                 <i />
-                Available for remote work
-              </p>
-              <h1 className="display">
-                I build AI products that work in the <em>real world.</em>
-              </h1>
-              <p className="lede">
-                Senior software engineer in Cairo. For four years I have built products for hiring teams, marketing teams and online
-                businesses.
-              </p>
-              <div className="hero-actions">
-                <a className="btn btn-solid" href="#work">
-                  See my work
-                </a>
-                <a className="btn btn-ghost" href={`mailto:${profile.email}`}>
-                  Email me
-                </a>
               </div>
-            </div>
-            <div data-reveal>
-              <Plate id="approval" />
-              <div className="plate-cap" style={{ borderTop: "0" }}>
-                <span className="mono">Fig. 01</span>
-                <span className="mono">Approval gate · Hivemind AI</span>
-              </div>
-            </div>
-          </section>
-
-          {/* figures */}
-          <section className="figures" aria-label="Numbers">
-            {stats.map((s) => (
-              <div className="figure" key={s.label}>
-                <b>
-                  {s.value}
-                  <i>{s.suffix}</i>
-                </b>
-                <p>{s.label}</p>
-              </div>
-            ))}
-          </section>
-
-          {/* work */}
-          <section className="section" id="work">
-            <div className="section-head">
-              <div>
-                <h2 className="h2">Four projects, and what each one does.</h2>
-                <p className="lede" style={{ marginTop: 14 }}>
-                  Most of this runs inside company systems, so the drawings show how each piece fits together rather than screenshots.
-                </p>
-              </div>
-            </div>
-
-            <div className="work-grid">
-              {cases.map((c) => (
-                <article className="case" key={c.id} data-reveal>
-                  <div className="case-plate">
-                    <Plate id={c.plate as PlateId} />
+              <div className="rows">
+                {timeline.map((t) => (
+                  <div className="row" key={t.period + t.org}>
+                    <span className="row-period">{t.period}</span>
+                    <div>
+                      <h4>
+                        {t.role} <em>at {t.org}</em>
+                      </h4>
+                      <p>{t.text}</p>
+                    </div>
                   </div>
-                  <div className="case-body">
-                    <p className="case-meta mono">
-                      <i className="rule" />
-                      {c.org} · {c.period}
-                    </p>
-                    <h3 className="h3">{c.title}</h3>
-                    <p className="case-summary">{c.headline}</p>
-                    <p className="case-result">
-                      <span className="mono">Result</span>
-                      {c.metric}
-                    </p>
-                    <p className="case-stack mono">{c.stack.join(" · ")}</p>
+                ))}
+              </div>
+
+              <div className="sub-head">
+                <h3>How I work</h3>
+                <i />
+              </div>
+              <div className="principles">
+                {principles.map((p) => (
+                  <div className="principle" key={p.title}>
+                    <b>{p.title}</b>
+                    <p>{p.text}</p>
                   </div>
-                </article>
-              ))}
+                ))}
+              </div>
             </div>
           </section>
 
-          {/* skills */}
-          <section className="section" id="skills">
-            <div className="section-head">
-              <h2 className="h2">What I work with.</h2>
-              <p className="lede">Four areas, and the tools inside each. Everything listed here is in production work, not side projects.</p>
-            </div>
-            <div className="skills-grid">
-              {expertise.map((g) => (
-                <article className="skill" key={g.key} data-reveal>
-                  <h3 className="h3">{g.label}</h3>
-                  <p>{g.blurb}</p>
-                  <ul>
-                    {g.items.map((i) => (
-                      <li key={i}>{i}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          {/* experience */}
-          <section className="section" id="experience">
-            <div className="section-head">
-              <h2 className="h2">Where I have worked.</h2>
-              <p className="lede">Most recent first. Four years across AI products, marketing data and creator tools.</p>
-            </div>
-            <ol className="rows">
-              {timeline.map((t) => (
-                <li className="row" key={`${t.org}-${t.period}`} data-reveal>
-                  <p className="mono">{t.period}</p>
-                  <div>
-                    <h3 className="row-role">
-                      {t.role} <span>at {t.org}</span>
-                    </h3>
-                    <p className="row-text">{t.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          {/* about */}
-          <section className="section" id="about">
-            <div className="section-head">
-              <h2 className="h2">About.</h2>
-              <p className="lede">The short version, and the details a client usually asks for.</p>
-            </div>
-            <div className="about-grid">
-              <div data-reveal>
-                <p className="body">
-                  Most people call me Max. I am a senior software engineer at Hivemind AI, where I work on an AI hiring platform and the tools
-                  its agents use. Before that, close to two years on marketing data at RocketDevs, and before that I built booking, payments and
-                  dashboards for a creator platform.
-                </p>
-                <p className="body">
-                  Most of my work sits between an AI model and the systems a company already runs on. I care about the boring parts that make it
-                  usable: clear limits, checked outputs, and a person approving anything that changes real data.
-                </p>
-                <div className="hero-actions" style={{ marginTop: 26 }}>
-                  <a className="btn btn-ghost" href="/resume">
-                    View my resume
-                    <ArrowUpRight width={15} height={15} />
+          <section className={`band ${BAND.contact.cls}`} id="contact">
+            <BandEdge variant={BAND.contact.edge} color={BAND.contact.color} />
+            <div className="wrap">
+              <BandHead id="contact" />
+              <div className="contact-grid">
+                <div>
+                  <p className="contact-line">
+                    The fastest way to reach me is email. I answer within a day, and I am open to remote
+                    roles and contract work.
+                  </p>
+                  <a className="contact-email" href={`mailto:${profile.email}`}>
+                    {profile.email}
                   </a>
-                  <a className="btn btn-ghost" href={profile.linkedin} target="_blank" rel="noreferrer">
-                    LinkedIn
+                  <div className="contact-actions">
+                    <a className="btn" href={`mailto:${profile.email}`}>
+                      Send an email
+                    </a>
+                    <a className="btn" href="/resume" target="_blank" rel="noreferrer">
+                      Resume (PDF)
+                    </a>
+                  </div>
+                </div>
+                <div className="links">
+                  <a className="link-row" href={profile.linkedin} target="_blank" rel="noreferrer">
+                    LinkedIn <span aria-hidden="true">↗</span>
+                  </a>
+                  <a className="link-row" href={profile.github} target="_blank" rel="noreferrer">
+                    GitHub <span aria-hidden="true">↗</span>
+                  </a>
+                  <a className="link-row" href="/resume" target="_blank" rel="noreferrer">
+                    Resume <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </div>
-              <dl className="facts" data-reveal>
-                {facts.map(([k, v]) => (
-                  <div className="fact" key={k}>
-                    <dt className="mono">{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
             </div>
           </section>
-
-          {/* contact */}
-          <section className="contact" id="contact">
-            <div className="contact-card" data-reveal>
-              <div>
-                <h2 className="h2">Let's talk.</h2>
-                <p className="lede" style={{ marginTop: 14 }}>
-                  The fastest way to reach me is email. I answer within a day, and I am open to remote work and to short projects.
-                </p>
-                <a className="mail" href={`mailto:${profile.email}`} style={{ display: "inline-block", marginTop: 22 }}>
-                  {profile.email}
-                </a>
-              </div>
-              <div className="contact-links">
-                <a className="btn btn-solid" href={`mailto:${profile.email}`}>
-                  Send an email
-                </a>
-                <CopyEmail />
-                <a className="btn btn-ghost" href={profile.github} target="_blank" rel="noreferrer">
-                  GitHub
-                  <ArrowUpRight width={15} height={15} />
-                </a>
-              </div>
-            </div>
-          </section>
-
-          <footer className="foot">
-            <span className="mono">Mohamed Azab · Cairo, Egypt</span>
-            <span className="mono">Built with Next.js</span>
-          </footer>
         </main>
-        <Reveal />
+
+        <footer className="footer">
+          <div className="footer-in">
+            <span>{profile.name} / Senior software engineer</span>
+            <span>Built in Cairo, 2026</span>
+          </div>
+        </footer>
       </div>
 
       <div className="app-shell">

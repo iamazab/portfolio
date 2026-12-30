@@ -180,3 +180,10 @@ export const principles = [
     text: "If someone using a screen reader cannot finish an application, that is a bug, not a nice-to-have.",
   },
 ];
+
+export const sections = [
+  { id: "work", num: "01", label: "Work", note: "Four projects, 2022 to now" },
+  { id: "skills", num: "02", label: "Skills", note: "What I work in" },
+  { id: "about", num: "03", label: "About", note: "Cairo, remote worldwide" },
+  { id: "contact", num: "04", label: "Contact", note: "Open to work" },
+] as const;
