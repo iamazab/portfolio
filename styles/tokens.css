@@ -1,0 +1,35 @@
+:root {
+  --canvas: #0a0a10;
+  --panel: #13131d;
+  --rule: #30303e;
+  --title: #f9f8ff;
+  --body: #b9b9cc;
+  --accent: #b9acff;
+  --mono: var(--font-jet), monospace;
+  --gap: clamp(20px, 5vw, 84px);
+  --space: clamp(56px, 7vw, 110px);
+  --radius: 24px;
+  --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+body {
+  font:
+    17px/1.6 var(--font-grotesk),
+    sans-serif;
+}
+:focus-visible {
+  outline: 3px solid #7a8aff;
+  outline-offset: 5px;
+}
+::selection {
+  background: #c7bbff;
+  color: #10101d;
+}
+button,
+summary {
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

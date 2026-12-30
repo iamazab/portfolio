@@ -1,0 +1,28 @@
+.resume {
+  --ink: #101018;
+  --ink-2: #333344;
+  --ink-3: #51496d;
+  --line: #d6d4de;
+  color: var(--ink);
+}
+.resume .display {
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+.resume .btn {
+  background: var(--ink);
+  color: white;
+  border-radius: 12px;
+}
+@page {
+  margin: 12mm;
+}
+@media print {
+  .no-print {
+    display: none;
+  }
+  .resume {
+    padding: 0;
+  }
+}

@@ -1,0 +1,365 @@
+/* The live examples have their own light UI, independent of the page palette. */
+.stage {
+  --paper: #fdfcff;
+  --demo-ink: #181927;
+  --demo-muted: #5c6074;
+  --demo-color: #5941c9;
+  --demo-soft: #eee9ff;
+  --demo-space: clamp(14px, 5.8cqi, 30px);
+  --stage-bg: #292145;
+  container-type: inline-size;
+  align-self: stretch;
+  padding: clamp(32px, 4vw, 60px) clamp(14px, 3vw, 48px);
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  color: var(--demo-ink);
+  color-scheme: light;
+  border-radius: var(--radius);
+  background: var(--stage-bg);
+  position: relative;
+  isolation: isolate;
+}
+.sources {
+  --stage-bg: #142c47;
+  --demo-color: #1c54ad;
+  --demo-soft: #e0ecff;
+}
+.voice {
+  --stage-bg: #3b1d34;
+  --demo-color: #a52664;
+  --demo-soft: #fce5f0;
+}
+.booking {
+  --stage-bg: #133537;
+  --demo-color: #006458;
+  --demo-soft: #d2f4eb;
+}
+.deck,
+.paper {
+  position: relative;
+  width: min(100%, 380px);
+  border-radius: 18px;
+}
+.paper {
+  background: var(--paper);
+  box-shadow:
+    0 20px 32px -10px #08091950,
+    0 4px 9px #0001;
+  padding: var(--demo-space);
+  font-size: clamp(14px, 4.8cqi, 16px);
+  line-height: 1.4;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+.paper button,
+.paper select {
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.paper :focus-visible {
+  outline: 3px solid var(--demo-color);
+  outline-offset: 2px;
+}
+.paper-top,
+.paper-actions,
+.appointment,
+.sources-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.paper-top {
+  font-size: clamp(14px, 4.85cqi, 17px);
+  font-weight: 650;
+}
+.paper-top > svg {
+  color: var(--demo-color);
+  flex-shrink: 0;
+}
+.paper-top > :last-child {
+  margin-left: auto;
+}
+.deck:before,
+.deck:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #b9acff;
+  transform: rotate(-5deg);
+  opacity: 0.67;
+}
+.deck:after {
+  transform: rotate(4deg);
+  background: #e5defc;
+  opacity: 0.83;
+}
+.state > span {
+  display: block;
+}
+.state {
+  font-weight: 650;
+  font-size: 13px;
+  background: var(--demo-soft);
+  border-radius: 100px;
+  color: var(--demo-color);
+  padding: 4px 11px;
+}
+.question[data-approved="true"] {
+  --demo-color: #08634c;
+  --demo-soft: #d8f6e9;
+}
+.sample-question {
+  margin: 22px 0;
+  min-height: 3.65em;
+  display: grid;
+  align-items: center;
+  font-size: clamp(19px, 6.6cqi, 26px);
+  letter-spacing: -0.043em;
+  line-height: 1.2;
+  font-weight: 600;
+}
+.paper-actions {
+  justify-content: space-between;
+}
+.paper-actions button {
+  padding-inline: 10px;
+}
+.paper-actions button:first-child {
+  color: var(--demo-muted);
+}
+.paper-actions .solid {
+  background: var(--demo-color);
+  color: white;
+  min-width: 42%;
+}
+.paper-actions .solid:hover,
+.transcript button:hover {
+  filter: brightness(1.17);
+}
+.paper-actions button:first-child:hover,
+.week button:hover {
+  background: var(--demo-soft);
+  color: var(--demo-color);
+}
+.source-total {
+  font-size: 13px;
+  color: var(--demo-muted);
+  font-weight: 500;
+}
+.switcher {
+  display: flex;
+  gap: 3px;
+  background: #edeff6;
+  border-radius: 12px;
+  padding: 3px;
+  margin: 18px 0 12px;
+}
+.switcher button {
+  flex: 1;
+  font-size: 14px;
+  color: var(--demo-muted);
+}
+.switcher button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 2px 4px #17192417;
+  color: var(--demo-color);
+}
+.sources-list li {
+  padding-block: 8px;
+  gap: 12px;
+}
+.source-initial {
+  background: var(--demo-soft);
+  color: var(--demo-color);
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.sources-list li svg {
+  margin-left: auto;
+  color: var(--demo-color);
+}
+.transcript button {
+  background: var(--demo-color);
+  color: white;
+  border-radius: 50%;
+  width: 44px;
+}
+.wave {
+  height: 74px;
+  display: flex;
+  align-items: center;
+  gap: clamp(2px, 0.9cqi, 4px);
+  margin: 12px 0;
+}
+.wave i {
+  flex: 1;
+  border-radius: 4px;
+  background: #ded0dc;
+}
+.wave i[data-past="true"] {
+  background: var(--demo-color);
+}
+.speech {
+  font-size: clamp(17px, 5.6cqi, 22px);
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+.speech [data-past="false"] {
+  color: #65657a;
+}
+.calendar select {
+  background: var(--demo-soft);
+  color: var(--demo-color);
+  padding-inline: 9px;
+  font-size: 14px;
+}
+.week {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 20px 0;
+  gap: 5px;
+}
+.week button {
+  flex-direction: column;
+  gap: 5px;
+  color: var(--demo-muted);
+  font-size: 13px;
+  padding-block: 10px;
+}
+.week b {
+  font-size: clamp(18px, 6cqi, 23px);
+  font-weight: 600;
+  color: var(--demo-ink);
+}
+.week button[aria-pressed="true"] {
+  background: var(--demo-color);
+  color: white;
+}
+.week button[aria-pressed="true"] b {
+  color: inherit;
+}
+.appointment {
+  padding-top: 15px;
+  border-top: 1px solid #dbdfdf;
+  justify-content: space-between;
+}
+.appointment strong {
+  font-size: 25px;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--demo-color);
+}
+@container (max-width:285px) {
+  .paper-top {
+    gap: 5px;
+  }
+  .paper-top > svg {
+    display: none;
+  }
+  .state {
+    font-size: 12px;
+    padding: 4px 7px;
+  }
+  .switcher button {
+    font-size: 13px;
+  }
+  .paper-actions button {
+    padding-inline: 6px;
+  }
+  .week {
+    margin-inline: -5px;
+    gap: 2px;
+  }
+  .calendar select {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 960px) {
+  .stage {
+    padding: 34px 16px;
+  }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  .projects .stage {
+    min-height: 354px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-seen="true"] > :is(.deck, .paper) {
+    animation: lift 0.75s var(--ease);
+  }
+  .stage[data-seen="true"] .deck:before,
+  .stage[data-seen="true"] .deck:after {
+    animation: unfold 0.85s var(--ease);
+  }
+  .stage[data-seen="true"] .sample-question span,
+  .stage[data-seen="true"] .state > span,
+  .stage[data-seen="true"] .appointment strong,
+  .stage[data-seen="true"] .sources-list li,
+  .stage[data-seen="true"] .week button {
+    animation: appear 0.52s var(--ease) backwards;
+  }
+  .stage[data-seen="true"] :is(.sources-list li, .week button):nth-child(2) {
+    animation-delay: 80ms;
+  }
+  .stage[data-seen="true"] :is(.sources-list li, .week button):nth-child(3) {
+    animation-delay: 160ms;
+  }
+  .stage[data-seen="true"] .week button:nth-child(4) {
+    animation-delay: 240ms;
+  }
+  .stage[data-seen="true"] .week button:nth-child(5) {
+    animation-delay: 320ms;
+  }
+  .transcript[data-playing="true"] .wave i {
+    animation: speak 0.5s ease-in-out infinite alternate;
+  }
+  .wave i,
+  .speech [data-past] {
+    transition:
+      color 0.18s,
+      background-color 0.2s;
+  }
+  .paper button:active {
+    transform: scale(0.96);
+  }
+}
+@keyframes lift {
+  from {
+    transform: translateY(18px) scale(0.93);
+    opacity: 0.75;
+  }
+}
+@keyframes unfold {
+  from {
+    transform: rotate(0);
+  }
+}
+@keyframes appear {
+  from {
+    transform: translateY(9px);
+    opacity: 0.1;
+  }
+}
+@keyframes speak {
+  from {
+    transform: scaleY(0.52);
+  }
+  to {
+    transform: scaleY(1.23);
+  }
+}
