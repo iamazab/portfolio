@@ -20,15 +20,15 @@ const skills = [
 export default function ResumePage() {
   return (
     <main className="mx-auto max-w-4xl px-5 py-10 sm:px-10 sm:py-16">
-      <div className="no-print mb-10 flex items-center justify-between">
-        <Link href="/" className="text-sm font-medium text-[var(--muted)] hover:text-[var(--ink)]">Back to portfolio</Link>
+      <div className="no-print mb-10 flex items-center justify-between gap-3">
+        <Link href="/" className="inline-flex min-h-11 items-center whitespace-nowrap text-sm font-medium text-[var(--muted)] hover:text-[var(--ink)]">Back to portfolio</Link>
         <PrintButton />
       </div>
 
       <header className="border-b border-[var(--line)] pb-10">
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Mohamed Azab</h1>
         <p className="mt-3 text-base text-[var(--muted)]">{profile.role}</p>
-        <p className="mt-4 text-sm text-[var(--muted)]">
+        <p className="mt-4 text-sm leading-relaxed text-[var(--muted)] [overflow-wrap:anywhere]">
           Cairo, Egypt, <a className="underline underline-offset-4" href={`mailto:${profile.email}`}>{profile.email}</a>, {" "}
           <a className="underline underline-offset-4" href={profile.linkedin}>linkedin.com/in/iamazab</a>, {" "}
           <a className="underline underline-offset-4" href={profile.github}>github.com/iamazab</a>

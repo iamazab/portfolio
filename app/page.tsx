@@ -5,7 +5,7 @@ import { BottomTabs, CaseStudies, CopyEmail, ExpertiseGrid, MotionSystem } from 
 function SectionHead({ label, title, intro }: { label: string; title: string; intro?: string }) {
   return (
     <div data-reveal className="mb-8 sm:mb-12">
-      <p className="text-[12.5px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">{label}</p>
+      <p className="section-label text-[12.5px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">{label}</p>
       <h2 className="mt-2.5 max-w-2xl text-[clamp(1.75rem,6vw,2.75rem)] font-semibold leading-[1.1] tracking-tight">{title}</h2>
       {intro ? <p className="mt-3 max-w-xl text-[17px] leading-relaxed text-[var(--muted)]">{intro}</p> : null}
     </div>
@@ -62,10 +62,10 @@ export default function Home() {
       {/* Top app bar */}
       <header data-nav data-scrolled="false" className="no-print fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6">
         <nav aria-label="Primary" className="nav-shell relative mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-[22px] border border-white/10 bg-[rgba(13,19,17,.72)] py-2 pl-3 pr-2 backdrop-blur-xl sm:rounded-full sm:pl-4">
-          <a href="#top" className="flex min-h-11 items-center gap-3 whitespace-nowrap">
+          <a href="#top" className="flex min-h-11 min-w-0 items-center gap-3">
             <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-[var(--accent)] text-[15px] font-bold text-[var(--accent-ink)]">M</span>
             <span className="leading-tight">
-              <span className="block font-semibold tracking-tight">Mohamed Azab</span>
+              <span className="block truncate font-semibold tracking-tight">Mohamed Azab</span>
               <span className="hidden text-xs text-[var(--faint)] min-[400px]:block">Senior Software Engineer</span>
             </span>
           </a>
@@ -79,7 +79,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <main id="top" className="pb-32 md:pb-0">
+      <main id="top">
         {/* Hero */}
         <section className="relative overflow-hidden">
           <div aria-hidden className="hero-glow absolute inset-0" />
@@ -90,7 +90,7 @@ export default function Home() {
                   <span aria-hidden className="live-dot h-2 w-2 rounded-full bg-[var(--accent)]" />
                   Cairo, remote worldwide
                 </p>
-                <h1 data-hero-item className="mt-6 text-[clamp(2.5rem,9vw,4.4rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+                <h1 data-hero-item className="mt-6 text-balance text-[clamp(2.5rem,9vw,4.4rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
                   I build AI agents that work in production.
                 </h1>
                 <p data-hero-item className="mt-5 max-w-xl text-[17px] leading-relaxed text-[var(--muted)] sm:text-xl">
@@ -127,7 +127,7 @@ export default function Home() {
               ))}
             </dl>
 
-            <ul aria-label="Core stack" className="snap-rail mt-4 md:flex md:flex-wrap md:gap-2">
+            <ul aria-label="Core stack" className="snap-rail mt-4 md:!flex md:flex-wrap md:gap-2">
               {stackRow.map((s) => <li key={s} className="chip !px-4 !py-2.5 !text-[13.5px]">{s}</li>)}
             </ul>
           </div>
@@ -145,7 +145,7 @@ export default function Home() {
         </section>
 
         {/* Skills */}
-        <section id="skills" className="scroll-mt-24">
+        <section id="skills" className="scroll-mt-24 border-y border-[var(--line)] bg-[rgba(255,255,255,.016)]">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
             <SectionHead label="Skills" title="What I work with" />
             <ExpertiseGrid />
@@ -170,7 +170,7 @@ export default function Home() {
         </section>
 
         {/* About */}
-        <section id="about" className="scroll-mt-24">
+        <section id="about" className="scroll-mt-24 border-y border-[var(--line)] bg-[rgba(255,255,255,.016)]">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
             <SectionHead label="About" title="A bit about me" />
             <div className="grid gap-6 lg:grid-cols-[1.1fr_.9fr] lg:gap-10">
@@ -222,10 +222,10 @@ export default function Home() {
 
         {/* Contact */}
         <section id="contact" className="scroll-mt-24 px-3 pb-6 sm:px-6">
-          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/10 bg-[var(--panel)] px-6 py-14 sm:px-12 sm:py-20">
+          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/10 bg-[linear-gradient(160deg,#16211c,#0d1411_60%)] px-6 py-14 sm:px-12 sm:py-20">
             <div aria-hidden className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[rgba(52,211,153,.18)] blur-[100px]" />
             <div className="relative">
-              <p data-reveal className="text-[12.5px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Contact</p>
+              <p data-reveal className="section-label text-[12.5px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Contact</p>
               <h2 data-reveal className="mt-3 max-w-2xl text-[clamp(2rem,7vw,3.4rem)] font-semibold leading-[1.08] tracking-tight">
                 Let us build something reliable.
               </h2>
@@ -244,7 +244,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="pb-36 text-sm text-[var(--faint)] md:pb-10">
+      <footer className="pb-32 text-sm text-[var(--faint)] md:pb-10">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-5 py-8 sm:flex-row sm:items-center sm:px-8">
           <p>Copyright {new Date().getFullYear()} Mohamed Azab, Cairo, Egypt</p>
           <p>Built with Next.js and TypeScript</p>

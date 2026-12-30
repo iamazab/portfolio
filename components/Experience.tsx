@@ -53,6 +53,7 @@ export function MotionSystem() {
         { y: 0, opacity: 1, duration: 0.9, stagger: 0.1, ease: "power3.out", delay: 0.05 });
       gsap.fromTo("[data-hero-visual]", { y: 44, opacity: 0 },
         { y: 0, opacity: 1, duration: 1.1, ease: "power3.out", delay: 0.35 });
+      gsap.to("[data-hero-visual]", { y: -6, duration: 3.2, ease: "sine.inOut", repeat: -1, yoyo: true, delay: 1.6 });
       gsap.to(".scroll-progress", {
         scaleX: 1, ease: "none",
         scrollTrigger: { start: 0, end: "max", scrub: 0.3 },
@@ -100,7 +101,7 @@ export function MotionSystem() {
 
 /* Small diagram per project. Pure shapes, no stock images. */
 function ProjectVisual({ index }: { index: number }) {
-  const tones = ["#0e2a20", "#14202e", "#2a2113", "#221a2e"];
+  const tones = ["#0e2a20", "#10231d", "#0c2620", "#122a22"];
   return (
     <div aria-hidden className="relative h-44 overflow-hidden sm:h-52" style={{ background: tones[index % 4] }}>
       <div className="project-visual absolute inset-0">
@@ -172,7 +173,7 @@ export function CaseStudies() {
                 {c.stack.map((s) => <li key={s} className="chip">{s}</li>)}
               </ul>
               <button onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen}
-                className="mt-6 inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-[var(--accent)]">
+                className="mt-6 flex min-h-12 w-full items-center justify-between gap-2 rounded-2xl border border-[var(--line)] bg-white/[.03] px-5 text-[15px] font-semibold text-[var(--accent)] transition-colors hover:border-[rgba(52,211,153,.4)] sm:w-auto sm:justify-start sm:gap-3">
                 {isOpen ? "Show less" : "Read the case study"}
                 <span aria-hidden className={`transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span>
               </button>
@@ -225,9 +226,7 @@ export function CopyEmail({ dark = false }: { dark?: boolean }) {
         if (timer.current) clearTimeout(timer.current);
         timer.current = setTimeout(() => setCopied(false), 2200);
       }}
-      className={`btn px-6 ${dark
-        ? "btn-light"
-        : "btn-light"}`}
+      className="btn btn-light copy-email !px-5 text-[14.5px] sm:text-[15.5px]"
       aria-live="polite"
     >
       {copied ? "Email copied" : profile.email}
