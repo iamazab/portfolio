@@ -144,7 +144,12 @@ export default function Home() {
                     person approving anything that changes real data.
                   </p>
                 </div>
-                <dl className="facts">
+                <div className="about-side">
+                  <figure className="portrait">
+                    <img src="/max-azab.jpg" alt="Mohamed Azab" width={760} height={760} />
+                    <figcaption>Cairo, 2026</figcaption>
+                  </figure>
+                  <dl className="facts">
                   <div className="fact">
                     <dt>Based in</dt>
                     <dd>Cairo, Egypt</dd>
@@ -161,7 +166,8 @@ export default function Home() {
                     <dt>Languages</dt>
                     <dd>Arabic (native), English (professional), French and Spanish (elementary)</dd>
                   </div>
-                </dl>
+                  </dl>
+                </div>
               </div>
 
               <div className="sub-head">

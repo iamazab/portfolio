@@ -142,7 +142,10 @@ export function MobileApp() {
                 {t.id === "about" && (
                   <>
                     <article className="m-card">
-                      <h3>Most people call me Max.</h3>
+                      <div className="m-portrait">
+                        <img src="/max-azab-avatar.jpg" alt="Mohamed Azab" width={240} height={240} />
+                        <h3>Most people call me Max.</h3>
+                      </div>
                       <p>
                         I am a senior software engineer at Hivemind AI, where I work on an AI hiring platform
                         and the tools its agents use. Before that, close to two years on marketing data at
