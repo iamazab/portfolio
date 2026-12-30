@@ -1,34 +1,25 @@
 import Link from "next/link";
 import { cases, expertise, principles, profile, stats, timeline } from "@/lib/data";
 import { MotionRoot } from "@/components/MotionRoot";
-import { Intro } from "@/components/Intro";
-import { Cursor } from "@/components/Cursor";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BottomTabs } from "@/components/BottomTabs";
 import { CopyEmail } from "@/components/CopyEmail";
-import { ArrowDown, ArrowUpRight } from "@/components/icons";
+import { ArrowUpRight } from "@/components/icons";
 
-const stack = ["TypeScript", "React", "Next.js", "Node.js", "MCP", "OpenAI", "VAPI", "PostgreSQL", "Hasura", "AWS Lambda", "Redis", "GraphQL"];
-
-function Eyebrow({ index, children }: { index: string; children: React.ReactNode }) {
+function SectionHead({ title, lede }: { title: string; lede?: string }) {
   return (
-    <div className="lg:sticky lg:top-28 lg:self-start">
-      <p className="mono flex items-center gap-3 text-[var(--ink-3)]">
-        <span>{index}</span>
-        <span aria-hidden className="h-px w-6 bg-[var(--accent)]" />
-        <span>{children}</span>
-      </p>
-    </div>
+    <header className="section-head" data-reveal>
+      <h2 className="section-title">{title}</h2>
+      {lede ? <p className="section-lede">{lede}</p> : null}
+    </header>
   );
 }
 
 export default function Home() {
   return (
     <>
-      <Intro />
       <MotionRoot />
-      <Cursor />
-      <a href="#work" className="sr-only sr-focus focus:not-sr-only focus:rounded-full focus:bg-[var(--accent)] focus:px-5 focus:py-3 focus:text-[var(--accent-ink)]">
+      <a href="#work" className="sr-only focus:not-sr-only focus:rounded-full focus:bg-[var(--accent)] focus:px-5 focus:py-3 focus:text-[var(--accent-ink)]">
         Skip to work
       </a>
 
@@ -36,141 +27,62 @@ export default function Home() {
 
       <main id="top">
         {/* ---------------- hero ---------------- */}
-        <section className="hero">
+        <section className="hero relative overflow-clip">
           <div aria-hidden className="hero-glow" />
-          <div aria-hidden className="hero-field">
-            <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
-              {Array.from({ length: 26 }).map((_, i) => (
-                <line key={i} x1="0" x2="1440" y1={34 + i * 34} y2={34 + i * 34} />
-              ))}
-            </svg>
-          </div>
-
-          <div className="shell hero-inner">
-            <p data-hero-fade className="hero-meta mono">
-              <span className="flex items-center gap-2 text-[var(--ink-2)]">
-                <span className="live" aria-hidden />
-                Available for remote roles
-              </span>
-              <span className="dot" aria-hidden />
-              <span>Cairo, Egypt</span>
+          <div className="shell relative">
+            <p className="mono flex items-center gap-2.5">
+              <span className="live" aria-hidden />
+              Available for remote work
             </p>
-
-            <h1 className="hero-title display mt-7 max-w-[19ch]">
-              <span className="mask">
-                <span>I build the layer</span>
-              </span>
-              <span className="mask">
-                <span>between language</span>
-              </span>
-              <span className="mask">
-                <span>models and</span>
-              </span>
-              <span className="mask">
-                <span className="outline">real systems.</span>
-              </span>
-            </h1>
-
-            <div className="mt-9 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-              <p data-hero-fade className="lede pretty max-w-[48ch]">
-                I am Mohamed Azab, a full-stack engineer with four years in production software. MCP servers with 140+
-                typed tools, a voice AI hiring platform used by enterprise clients, and TypeScript products that ship.
-              </p>
-              <div data-hero-fade className="flex flex-wrap gap-3">
-                <a href="#work" className="btn btn-solid" data-magnetic>
-                  See the work
-                  <ArrowDown className="h-4 w-4" />
-                </a>
-                <a href="#contact" className="btn btn-ghost" data-magnetic>
-                  Get in touch
-                </a>
-              </div>
+            <h1 className="hero-title display mt-5">I build AI products that work in the real world.</h1>
+            <p className="hero-lede">
+              I am Mohamed Azab, a senior software engineer in Cairo. For four years I have built products for hiring teams,
+              marketing teams and online businesses.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#work" className="btn btn-solid">
+                See my work
+              </a>
+              <a href="#contact" className="btn btn-ghost">
+                Email me
+              </a>
             </div>
 
-            <dl className="stats mt-16 sm:mt-20">
+            <dl className="stats">
               {stats.map((s) => (
-                <div key={s.label} data-reveal>
+                <div key={s.label}>
                   <dd className="stat-num">
-                    <span data-count={s.value}>0</span>
+                    {s.value}
                     <span className="suffix">{s.suffix}</span>
                   </dd>
-                  <dt className="mt-3 max-w-[24ch] text-[13.5px] leading-snug text-[var(--ink-2)]">{s.label}</dt>
+                  <dt className="stat-label">{s.label}</dt>
                 </div>
               ))}
             </dl>
           </div>
-
-          <div className="marquee mt-16 sm:mt-20" aria-hidden>
-            <div className="marquee-track">
-              {[0, 1].map((copy) => (
-                <div key={copy} className="flex">
-                  {stack.map((s) => (
-                    <span key={`${copy}-${s}`} className="marquee-item mono">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
         </section>
 
         {/* ---------------- work ---------------- */}
-        <section id="work" className="section scroll-mt-20">
+        <section id="work" className="band band-alt scroll-mt-20">
           <div className="shell">
-            <div className="section-head">
-              <Eyebrow index="01">Selected work</Eyebrow>
-              <div>
-                <h2 className="section-title max-w-[22ch]">Four systems, and what they changed</h2>
-                <p className="pretty mt-4 max-w-[46ch] text-[var(--ink-2)]">
-                  Each one is a problem I owned end to end. Scroll across for the details and the numbers.
-                </p>
-              </div>
+            <SectionHead title="Work" lede="Four projects, what each one does, and the result." />
+            <div>
+              {cases.map((c) => (
+                <article key={c.id} className="case" data-reveal>
+                  <h3 className="case-title">{c.title}</h3>
+                  <p className="case-meta mono">
+                    {c.org} · {c.period}
+                  </p>
+                  <p className="case-summary">{c.headline}</p>
+                  <p className="case-result">
+                    Result: <strong>{c.metric}</strong>
+                  </p>
+                  <p className="case-stack">{c.stack.join(" · ")}</p>
+                </article>
+              ))}
             </div>
-          </div>
-
-          <div className="rail-wrap">
-            <div className="rail-stage">
-              <div className="rail-top shell">
-                <div className="flex items-center justify-between gap-4">
-                  <p className="mono text-[var(--ink-3)]">Selected work</p>
-                  <p className="mono text-[var(--ink-3)]">04 projects, 2022 to now</p>
-                </div>
-                <div className="rail-progress" aria-hidden>
-                  <span className="rail-progress-fill" />
-                </div>
-              </div>
-              <div className="rail lg:pl-[max(48px,calc((100vw-1320px)/2+48px))]">
-                {cases.map((c) => (
-                  <article key={c.id} className="project" data-cursor>
-                    <div className="flex items-start justify-between gap-4">
-                      <span className="project-index">{c.id}</span>
-                      <span className="project-metric">{c.metric}</span>
-                    </div>
-                    <h3 className="project-title">{c.title}</h3>
-                    <p className="project-org mono">{c.org} · {c.period}</p>
-                    <p className="project-body pretty">{c.headline}</p>
-                    <ul className="project-points">
-                      {c.points.slice(0, 3).map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                    <ul className="project-foot">
-                      {c.stack.slice(0, 4).map((s) => (
-                        <li key={s} className="chip">
-                          {s}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="shell mt-10">
-            <p className="max-w-[52ch] text-[15px] leading-relaxed text-[var(--ink-2)]">
-              Most of this work lives in private company repositories. Public code, including this site, is on{" "}
+            <p className="prose mt-8 !text-[15.5px]">
+              Most of this work is in private company repositories. Public code, including this site, is on{" "}
               <a href={profile.github} target="_blank" rel="noreferrer" className="underline">
                 github.com/iamazab
               </a>
@@ -180,22 +92,15 @@ export default function Home() {
         </section>
 
         {/* ---------------- skills ---------------- */}
-        <section id="skills" className="section scroll-mt-20 border-t border-[var(--line)]">
+        <section id="skills" className="band scroll-mt-20">
           <div className="shell">
-            <div className="section-head">
-              <Eyebrow index="02">Skills</Eyebrow>
-              <h2 className="section-title">What I work with</h2>
-            </div>
-            <div className="skill-grid">
+            <SectionHead title="Skills" lede="What I work with, grouped by area." />
+            <div className="groups">
               {expertise.map((group) => (
-                <article key={group.key} className="skill-group" data-reveal>
-                  <h3 className="text-[19px] font-medium tracking-[-0.02em]">{group.label}</h3>
-                  <p className="pretty mt-2 max-w-[44ch] text-[15px] leading-relaxed text-[var(--ink-2)]">{group.blurb}</p>
-                  <ul className="skill-list mt-4">
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+                <article key={group.key} className="group" data-reveal>
+                  <h3 className="group-title">{group.label}</h3>
+                  <p className="group-body">{group.blurb}</p>
+                  <p className="group-list">{group.items.join(", ")}</p>
                 </article>
               ))}
             </div>
@@ -203,22 +108,19 @@ export default function Home() {
         </section>
 
         {/* ---------------- experience ---------------- */}
-        <section id="experience" className="section scroll-mt-20 border-t border-[var(--line)]">
+        <section id="experience" className="band band-alt scroll-mt-20">
           <div className="shell">
-            <div className="section-head">
-              <Eyebrow index="03">Experience</Eyebrow>
-              <h2 className="section-title">Where I have worked</h2>
-            </div>
+            <SectionHead title="Experience" lede="Where I have worked, most recent first." />
             <ol>
               {timeline.map((t) => (
                 <li key={`${t.org}-${t.period}`} className="row" data-reveal>
-                  <p className="mono pt-1 text-[var(--ink-3)]">{t.period}</p>
+                  <p className="mono">{t.period}</p>
                   <div>
-                    <h3 className="text-[18px] font-medium tracking-[-0.02em]">
-                      {t.role} <span className="row-org text-[var(--ink-2)]">at {t.org}</span>
+                    <h3 className="row-role">
+                      {t.role} <span className="row-org">at {t.org}</span>
                     </h3>
-                    <p className="mt-1 text-[13px] text-[var(--ink-3)]">{t.place}</p>
-                    <p className="pretty mt-2.5 max-w-[62ch] text-[15px] leading-relaxed text-[var(--ink-2)]">{t.text}</p>
+                    <p className="mono mt-1 !text-[11.5px]">{t.place}</p>
+                    <p className="row-text">{t.text}</p>
                   </div>
                 </li>
               ))}
@@ -227,101 +129,80 @@ export default function Home() {
         </section>
 
         {/* ---------------- about ---------------- */}
-        <section id="about" className="section scroll-mt-20 border-t border-[var(--line)]">
+        <section id="about" className="band scroll-mt-20">
           <div className="shell">
-            <div className="section-head">
-              <Eyebrow index="04">About</Eyebrow>
-              <h2 className="section-title">How I work</h2>
-            </div>
-            <div className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-20">
+            <SectionHead title="About" />
+            <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-20">
               <div data-reveal>
-                <div className="space-y-5 text-[16.5px] leading-relaxed text-[var(--ink-2)]">
-                  <p className="pretty">
-                    Most people call me <strong className="font-medium text-[var(--ink)]">Max</strong>. I have spent four
-                    years building production systems for hiring, revenue intelligence, creator platforms and commerce. I
-                    currently work as a Senior Software Engineer at Hivemind AI.
-                  </p>
-                  <p className="pretty">
-                    My focus is the layer between LLMs and real systems: MCP servers, typed tool contracts, structured
-                    outputs, and human approval flows. I also build live voice interviews, multi-tenant backends, and
-                    frontends that are fast and accessible.
-                  </p>
-                  <p className="pretty">I speak Arabic natively and English professionally, with elementary French and Spanish.</p>
-                </div>
-                <ol className="mt-10 border-t border-[var(--line)]">
-                  {principles.map((p, i) => (
-                    <li key={p.title} className="grid gap-2 border-b border-[var(--line)] py-5 sm:grid-cols-[40px_1fr] sm:gap-6">
-                      <span className="mono pt-1 text-[var(--ink-3)]">{String(i + 1).padStart(2, "0")}</span>
-                      <div>
-                        <h3 className="text-[16px] font-medium">{p.title}</h3>
-                        <p className="pretty mt-1.5 max-w-[56ch] text-[15px] leading-relaxed text-[var(--ink-2)]">{p.text}</p>
-                      </div>
+                <p className="prose">
+                  Most people call me Max. I am a senior software engineer at Hivemind AI, where I work on an AI hiring
+                  platform and the tools its agents use. Before that I spent two years on marketing data at RocketDevs,
+                  and before that I built booking, payments and dashboards for a creator platform.
+                </p>
+                <p className="prose mt-5">
+                  Most of my work sits between an AI model and the systems a company already runs on. I care about the
+                  boring parts that make it usable: clear limits, checked outputs, and a person approving anything that
+                  changes real data. I speak Arabic natively and English professionally.
+                </p>
+                <ul className="mt-9 grid gap-4 sm:grid-cols-2">
+                  {principles.map((p) => (
+                    <li key={p.title}>
+                      <h3 className="text-[16.5px] font-medium">{p.title}</h3>
+                      <p className="mt-1.5 text-[16px] leading-[1.6] text-[var(--ink-2)]">{p.text}</p>
                     </li>
                   ))}
-                </ol>
+                </ul>
               </div>
 
-              <aside data-reveal className="h-fit border border-[var(--line)] bg-[var(--base-2)]">
-                <p className="mono border-b border-[var(--line)] px-5 py-3.5 text-[var(--ink-3)]">Quick facts</p>
-                <dl className="px-5">
+              <aside data-reveal className="h-fit">
+                <dl className="facts">
                   {[
                     ["Based in", "Cairo, Egypt"],
                     ["Working", "Remote, worldwide"],
-                    ["Focus", "AI agents, MCP, full-stack TypeScript"],
                     ["Education", "B.Sc. Computer Science, Menofia University"],
                     ["Languages", "Arabic, English, French, Spanish"],
                     ["Certifications", "Udacity React and Web Development, 2022"],
                   ].map(([k, v]) => (
-                    <div key={k} className="border-b border-[var(--line)] py-4 last:border-0">
-                      <dt className="mono text-[var(--ink-3)]">{k}</dt>
-                      <dd className="mt-1 text-[15px] leading-snug">{v}</dd>
+                    <div key={k} className="fact">
+                      <dt className="mono">{k}</dt>
+                      <dd className="fact-value">{v}</dd>
                     </div>
                   ))}
                 </dl>
-                <div className="border-t border-[var(--line)] p-4">
-                  <Link href="/resume" className="btn btn-ghost w-full">
-                    View the resume
-                  </Link>
-                </div>
+                <Link href="/resume" className="btn btn-ghost mt-7 w-full">
+                  View my resume
+                </Link>
               </aside>
             </div>
           </div>
         </section>
 
         {/* ---------------- contact ---------------- */}
-        <section id="contact" className="section scroll-mt-20 border-t border-[var(--line)]">
+        <section id="contact" className="band band-alt scroll-mt-20">
           <div className="shell">
-            <div className="section-head">
-              <Eyebrow index="05">Contact</Eyebrow>
-              <h2 className="section-title max-w-[18ch]">
-                Hiring, or building something with agents?
-              </h2>
-            </div>
+            <SectionHead title="Contact" lede="The fastest way to reach me is email. I answer recruiters, hiring managers and clients directly." />
             <div data-reveal>
-              <a href={`mailto:${profile.email}`} className="contact-mail" data-magnetic>
+              <a href={`mailto:${profile.email}`} className="contact-mail">
                 {profile.email}
               </a>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <CopyEmail />
-                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost" data-magnetic>
+                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost">
                   LinkedIn
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
-                <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-ghost" data-magnetic>
+                <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-ghost">
                   GitHub
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
-              <p className="pretty mt-8 max-w-[46ch] text-[15px] leading-relaxed text-[var(--ink-2)]">
-                I answer recruiters, hiring managers and clients directly. Email is the fastest way to reach me.
-              </p>
             </div>
           </div>
         </section>
       </main>
 
       <footer className="border-t border-[var(--line)] pb-28 md:pb-0">
-        <div className="shell flex flex-col items-start justify-between gap-3 py-8 text-[13px] text-[var(--ink-3)] sm:flex-row sm:items-center">
+        <div className="shell flex flex-col items-start justify-between gap-3 py-8 text-[14px] text-[var(--ink-3)] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Mohamed Azab, Cairo, Egypt</p>
           <p className="mono">Next.js · TypeScript</p>
           <a href="#top" className="inline-flex min-h-11 items-center text-[var(--ink-2)] hover:text-[var(--ink)]">

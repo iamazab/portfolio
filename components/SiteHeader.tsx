@@ -52,7 +52,7 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <Link href="/resume" className="btn btn-ghost !min-h-10 !px-4 !text-[14px]" data-magnetic>
+          <Link href="/resume" className="btn btn-ghost !min-h-10 !px-4 !text-[14px]">
             Resume
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
