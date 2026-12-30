@@ -5,7 +5,7 @@ import "./globals.css";
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", weight: ["400", "500"] });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mohamed-azab-portfolio-ten.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://iamazab.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

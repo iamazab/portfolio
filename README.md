@@ -2,7 +2,7 @@
 
 Personal portfolio for Mohamed Azab, a Senior Software Engineer based in Cairo, Egypt, working remotely. The site covers his work on AI agents, Model Context Protocol (MCP) servers, voice hiring systems, and full-stack TypeScript products.
 
-Live site: https://mohamed-azab-portfolio-ten.vercel.app
+Live site: https://iamazab.vercel.app
 
 ## Stack
 
