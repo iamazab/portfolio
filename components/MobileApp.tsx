@@ -33,7 +33,7 @@ export function MobileApp() {
       <header className="app-bar">
         <div>
           <span className="app-name">{profile.name}</span>
-          <span className="app-sub">Senior software engineer / AI</span>
+          <span className="app-sub">Senior software engineer</span>
         </div>
         <a className="app-btn" href="/resume" target="_blank" rel="noreferrer">
           Resume
@@ -209,7 +209,7 @@ export function MobileApp() {
                       <span className="m-meta">Email</span>
                       <a
                         href={`mailto:${profile.email}`}
-                        style={{ display: "block", marginTop: 6, fontSize: 20, fontWeight: 700, letterSpacing: "-0.02em", wordBreak: "break-all" }}
+                        style={{ display: "block", marginTop: 6, fontSize: 20, fontWeight: 700, letterSpacing: "-0.02em", overflowWrap: "anywhere" }}
                       >
                         {profile.email}
                       </a>
@@ -255,7 +255,7 @@ export function MobileApp() {
               type="button"
               className="tab"
               aria-selected={active}
-              style={{ "--tab": t.band } as React.CSSProperties}
+              style={{ "--tab": t.band, "--tab-ink": t.ink } as React.CSSProperties}
               onClick={() => go(t.id)}
             >
               <span className="tab-num">{s.num}</span>
