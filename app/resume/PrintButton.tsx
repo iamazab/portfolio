@@ -1,11 +1,9 @@
 "use client";
+
 export default function PrintButton() {
   return (
-    <button
-      onClick={() => window.print()}
-      className="btn btn-dark !min-h-11 shrink-0 whitespace-nowrap !rounded-full !px-5 !text-sm"
-    >
-      Download PDF
+    <button type="button" onClick={() => window.print()} className="btn btn-solid !min-h-10 !px-5 !text-[14px]">
+      Save as PDF
     </button>
   );
 }
