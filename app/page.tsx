@@ -1,16 +1,13 @@
 import Link from "next/link";
 import { principles, profile, stats, timeline } from "@/lib/data";
-import { CaseStudies, CopyEmail, ExpertiseGrid, MobileNav, MotionSystem } from "@/components/Experience";
+import { BottomTabs, CaseStudies, CopyEmail, ExpertiseGrid, MotionSystem } from "@/components/Experience";
 
 function SectionHead({ label, title, intro }: { label: string; title: string; intro?: string }) {
   return (
-    <div data-reveal className="mb-12 sm:mb-16">
-      <p className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
-        <span aria-hidden className="h-px w-8 bg-[var(--accent)]" />
-        {label}
-      </p>
-      <h2 className="mt-4 max-w-2xl text-[clamp(2rem,5vw,3rem)] font-semibold leading-[1.08] tracking-tight">{title}</h2>
-      {intro ? <p className="mt-4 max-w-xl text-lg leading-relaxed text-[var(--muted)]">{intro}</p> : null}
+    <div data-reveal className="mb-8 sm:mb-12">
+      <p className="text-[12.5px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">{label}</p>
+      <h2 className="mt-2.5 max-w-2xl text-[clamp(1.75rem,6vw,2.75rem)] font-semibold leading-[1.1] tracking-tight">{title}</h2>
+      {intro ? <p className="mt-3 max-w-xl text-[17px] leading-relaxed text-[var(--muted)]">{intro}</p> : null}
     </div>
   );
 }
@@ -24,30 +21,30 @@ function AgentCard() {
     { label: "Preview", value: "Draft ready. Nothing written yet." },
   ];
   return (
-    <div className="card relative p-6 shadow-[0_30px_70px_rgba(11,13,16,.10)] sm:p-8">
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold">How my agents work</p>
-        <span className="flex items-center gap-2 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
+    <div className="card p-5 shadow-[0_30px_80px_rgba(0,0,0,.5)] sm:p-7">
+      <div className="flex items-center justify-between gap-3">
+        <p className="font-semibold">How my agents work</p>
+        <span className="flex shrink-0 items-center gap-2 rounded-full bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)]">
           <span aria-hidden className="live-dot h-2 w-2 rounded-full bg-[var(--accent)]" />
           In production
         </span>
       </div>
-      <div className="mt-6 space-y-3">
+      <div className="mt-5 space-y-2.5">
         {rows.map((r, i) => (
-          <div key={r.label} className="agent-row rounded-2xl bg-[#f7f8f6] px-5 py-4" style={{ "--i": i } as React.CSSProperties}>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--faint)]">{r.label}</p>
+          <div key={r.label} className="agent-row rounded-2xl bg-white/[.04] px-5 py-4" style={{ "--i": i } as React.CSSProperties}>
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--faint)]">{r.label}</p>
             <p className="mt-1 font-medium leading-snug">{r.value}</p>
           </div>
         ))}
-        <div className="agent-row flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#cbe4da] bg-[var(--accent-soft)] px-5 py-4" style={{ "--i": 3 } as React.CSSProperties}>
+        <div className="agent-row flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[rgba(52,211,153,.35)] bg-[var(--accent-soft)] px-5 py-4" style={{ "--i": 3 } as React.CSSProperties}>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">Human approval</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--accent)]">Human approval</p>
             <p className="mt-1 font-medium leading-snug">A person approves before any write.</p>
           </div>
-          <span className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white">Approve</span>
+          <span className="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-bold text-[var(--accent-ink)]">Approve</span>
         </div>
       </div>
-      <p className="mt-6 text-sm leading-relaxed text-[var(--muted)]">
+      <p className="mt-5 text-sm leading-relaxed text-[var(--muted)]">
         This is the pattern behind the Hivemind MCP server: 25+ typed tools, with a stage, preview and commit flow on every change.
       </p>
     </div>
@@ -58,116 +55,111 @@ export default function Home() {
   return (
     <>
       <MotionSystem />
-      <a href="#work" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-[var(--ink)] focus:px-5 focus:py-2.5 focus:text-white">
+      <a href="#work" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-[var(--accent)] focus:px-5 focus:py-2.5 focus:text-[var(--accent-ink)]">
         Skip to work
       </a>
 
-      <header data-nav data-scrolled="false" className="no-print fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
-        <nav aria-label="Primary" className="nav-shell relative mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-full border border-[var(--line)] bg-white/85 py-2 pl-5 pr-2 backdrop-blur-xl sm:pl-7">
-          <a href="#top" className="flex min-h-11 items-center gap-2.5 whitespace-nowrap font-semibold tracking-tight">
-            <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--ink)] text-[13px] font-bold text-white">M</span>
-            Mohamed Azab
+      {/* Top app bar */}
+      <header data-nav data-scrolled="false" className="no-print fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6">
+        <nav aria-label="Primary" className="nav-shell relative mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-[22px] border border-white/10 bg-[rgba(13,19,17,.72)] py-2 pl-3 pr-2 backdrop-blur-xl sm:rounded-full sm:pl-4">
+          <a href="#top" className="flex min-h-11 items-center gap-3 whitespace-nowrap">
+            <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-[var(--accent)] text-[15px] font-bold text-[var(--accent-ink)]">M</span>
+            <span className="leading-tight">
+              <span className="block font-semibold tracking-tight">Mohamed Azab</span>
+              <span className="hidden text-xs text-[var(--faint)] min-[400px]:block">Senior Software Engineer</span>
+            </span>
           </a>
-          <ul className="hidden items-center text-[15px] text-[var(--muted)] md:flex">
-            {[["Work", "#work", "work"], ["Skills", "#skills", "skills"], ["Experience", "#experience", "experience"], ["About", "#about", "about"]].map(([l, h, id]) => (
+          <ul className="hidden items-center text-[15px] md:flex">
+            {[["Work", "#work", "work"], ["Skills", "#skills", "skills"], ["About", "#about", "about"], ["Contact", "#contact", "contact"]].map(([l, h, id]) => (
               <li key={h}><a data-nav-link={id} data-active="false" className="nav-link" href={h}>{l}</a></li>
             ))}
           </ul>
-          <div className="flex items-center gap-2">
-            <Link href="/resume" className="btn btn-light hidden !min-h-11 px-5 md:inline-flex">Resume</Link>
-            <a href="#contact" className="btn btn-dark hidden !min-h-11 px-5 min-[480px]:inline-flex">Contact</a>
-            <MobileNav />
-          </div>
+          <Link href="/resume" className="btn btn-dark !min-h-11 shrink-0 !rounded-full !px-4 !text-sm sm:!px-5">Resume</Link>
           <div aria-hidden className="scroll-progress absolute inset-x-8 -bottom-px h-[2px] rounded bg-[var(--accent)]" />
         </nav>
       </header>
 
-      <main id="top">
+      <main id="top" className="pb-32 md:pb-0">
         {/* Hero */}
         <section className="relative overflow-hidden">
-          <div aria-hidden className="hero-grid absolute inset-0" />
-          <div aria-hidden className="absolute -top-40 right-[-10%] h-[420px] w-[420px] rounded-full bg-[#d9efe6] opacity-70 blur-[110px]" />
-          <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-36 sm:px-8 sm:pb-24 sm:pt-48">
-            <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
+          <div aria-hidden className="hero-glow absolute inset-0" />
+          <div className="relative mx-auto max-w-6xl px-5 pb-14 pt-32 sm:px-8 sm:pb-20 sm:pt-44">
+            <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
               <div>
-                <p data-hero-item className="inline-flex items-center gap-2.5 rounded-full border border-[var(--line)] bg-white px-4 py-2 text-sm font-medium text-[var(--muted)]">
+                <p data-hero-item className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-sm font-medium text-[var(--muted)]">
                   <span aria-hidden className="live-dot h-2 w-2 rounded-full bg-[var(--accent)]" />
-                  Senior Software Engineer, Cairo<span className="hidden sm:inline">{", remote worldwide"}</span>
+                  Cairo, remote worldwide
                 </p>
-                <h1 data-hero-item className="mt-7 text-[clamp(2.7rem,7.5vw,4.6rem)] font-semibold leading-[1.04] tracking-[-0.03em]">
+                <h1 data-hero-item className="mt-6 text-[clamp(2.5rem,9vw,4.4rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
                   I build AI agents that work in production.
                 </h1>
-                <p data-hero-item className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted)] sm:text-xl">
+                <p data-hero-item className="mt-5 max-w-xl text-[17px] leading-relaxed text-[var(--muted)] sm:text-xl">
                   I am Mohamed Azab, a full-stack engineer with 4+ years of experience.
                   I have shipped MCP servers with 140+ typed tools and a voice AI hiring platform used by enterprise clients.
                 </p>
-                <div data-hero-item className="mt-9 flex flex-wrap gap-3">
-                  <a href="#work" className="btn btn-dark px-7">View my work</a>
-                  <Link href="/resume" className="btn btn-light px-7">Resume</Link>
+                <div data-hero-item className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+                  <a href="#work" className="btn btn-dark whitespace-nowrap !px-3">View my work</a>
+                  <a href="#contact" className="btn btn-light whitespace-nowrap !px-3">Contact me</a>
                 </div>
-                <p data-hero-item className="mt-7 text-sm text-[var(--faint)]">
-                  <a className="inline-flex min-h-11 items-center font-medium text-[var(--muted)] underline-offset-4 hover:text-[var(--ink)] hover:underline" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
-                  <span aria-hidden className="mx-2">/</span>
-                  <a className="inline-flex min-h-11 items-center font-medium text-[var(--muted)] underline-offset-4 hover:text-[var(--ink)] hover:underline" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-                  <span aria-hidden className="mx-2">/</span>
-                  <a className="inline-flex min-h-11 items-center font-medium text-[var(--muted)] underline-offset-4 hover:text-[var(--ink)] hover:underline" href={`mailto:${profile.email}`}>Email</a>
-                </p>
+                <div data-hero-item className="mt-4 grid grid-cols-3 gap-3 sm:max-w-md">
+                  {[["GitHub", profile.github], ["LinkedIn", profile.linkedin], ["Email", `mailto:${profile.email}`]].map(([l, h]) => (
+                    <a key={l} href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noreferrer"
+                      className="flex min-h-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[.03] text-sm font-medium text-[var(--muted)] transition-colors hover:text-white">
+                      {l}
+                    </a>
+                  ))}
+                </div>
               </div>
-              <div data-hero-visual className="float-slow">
+              <div data-hero-visual>
                 <AgentCard />
               </div>
             </div>
 
-            <dl className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-[var(--line)] pt-10 lg:grid-cols-4">
+            {/* Stats: swipeable cards on mobile, grid on desktop */}
+            <dl className="snap-rail mt-12 md:grid-cols-4 md:gap-4">
               {stats.map((s) => (
-                <div key={s.label} data-reveal>
-                  <dd className="text-[clamp(2.2rem,5vw,3.2rem)] font-semibold tracking-tight">
+                <div key={s.label} data-reveal className="card w-[72vw] max-w-[280px] p-6 md:w-auto md:max-w-none">
+                  <dd className="text-[2.6rem] font-semibold leading-none tracking-tight">
                     <span data-count={s.value}>0</span><span className="text-[var(--accent)]">{s.suffix}</span>
                   </dd>
-                  <dt className="mt-1.5 max-w-[15rem] text-[15px] leading-relaxed text-[var(--muted)]">{s.label}</dt>
+                  <dt className="mt-3 text-[15px] leading-relaxed text-[var(--muted)]">{s.label}</dt>
                 </div>
               ))}
             </dl>
-          </div>
 
-          <div aria-hidden className="marquee-wrap relative overflow-hidden border-y border-[var(--line)] bg-white py-4">
-            <div className="marquee-track flex w-max gap-10 pr-10">
-              {[...stackRow, ...stackRow].map((s, i) => (
-                <span key={i} className="flex items-center gap-10 whitespace-nowrap text-[15px] font-medium text-[var(--faint)]">
-                  {s}<span className="h-1 w-1 rounded-full bg-[#c9cdc9]" />
-                </span>
-              ))}
-            </div>
+            <ul aria-label="Core stack" className="snap-rail mt-4 md:flex md:flex-wrap md:gap-2">
+              {stackRow.map((s) => <li key={s} className="chip !px-4 !py-2.5 !text-[13.5px]">{s}</li>)}
+            </ul>
           </div>
         </section>
 
         {/* Work */}
-        <section id="work" className="mx-auto max-w-6xl scroll-mt-28 px-5 py-24 sm:px-8 sm:py-32">
+        <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24">
           <SectionHead label="Selected work" title="Projects I have shipped"
-            intro="Four projects that show the kind of work I do. Open each one for the full story and the results." />
+            intro="Four projects that show the kind of work I do. Tap each one for the full story and the results." />
           <CaseStudies />
-          <p data-reveal className="mt-10 text-[15px] leading-relaxed text-[var(--muted)]">
+          <p data-reveal className="mt-8 text-[15px] leading-relaxed text-[var(--muted)]">
             Most production work is in private company repositories. Public code, including this site, is on{" "}
-            <a className="inline-flex min-h-11 items-center font-medium text-[var(--ink)] underline underline-offset-4" href={profile.github} target="_blank" rel="noreferrer">github.com/iamazab</a>.
+            <a className="font-medium text-white underline underline-offset-4" href={profile.github} target="_blank" rel="noreferrer">github.com/iamazab</a>.
           </p>
         </section>
 
         {/* Skills */}
-        <section id="skills" className="scroll-mt-28 border-y border-[var(--line)] bg-[#f4f5f2]">
-          <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+        <section id="skills" className="scroll-mt-24">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
             <SectionHead label="Skills" title="What I work with" />
             <ExpertiseGrid />
           </div>
         </section>
 
         {/* Experience */}
-        <section id="experience" className="mx-auto max-w-6xl scroll-mt-28 px-5 py-24 sm:px-8 sm:py-32">
+        <section id="experience" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24">
           <SectionHead label="Experience" title="Where I have worked" />
-          <ol className="overflow-hidden rounded-3xl border border-[var(--line)] bg-white">
+          <ol className="card overflow-hidden !rounded-[28px]">
             {timeline.map((t) => (
-              <li key={`${t.org}-${t.period}`} data-reveal className="exp-row grid gap-2 border-b border-[var(--line)] px-6 py-8 last:border-b-0 sm:grid-cols-[200px_1fr] sm:gap-10 sm:px-10">
-                <p className="text-sm font-medium text-[var(--faint)]">{t.period}</p>
-                <div>
+              <li key={`${t.org}-${t.period}`} data-reveal className="exp-row border-b border-[var(--line)] px-6 py-7 last:border-b-0 sm:grid sm:grid-cols-[200px_1fr] sm:gap-10 sm:px-9">
+                <p className="text-sm font-medium text-[var(--accent)]">{t.period}</p>
+                <div className="mt-2 sm:mt-0">
                   <h3 className="text-lg font-semibold tracking-tight">{t.role} <span className="font-normal text-[var(--muted)]">at {t.org}</span></h3>
                   <p className="mt-0.5 text-sm text-[var(--faint)]">{t.place}</p>
                   <p className="mt-3 max-w-2xl leading-relaxed text-[var(--muted)]">{t.text}</p>
@@ -178,34 +170,36 @@ export default function Home() {
         </section>
 
         {/* About */}
-        <section id="about" className="scroll-mt-28 border-y border-[var(--line)] bg-[#f4f5f2]">
-          <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+        <section id="about" className="scroll-mt-24">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
             <SectionHead label="About" title="A bit about me" />
-            <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-16">
-              <div data-reveal className="space-y-5 text-lg leading-relaxed text-[var(--muted)]">
-                <p>
-                  Most people call me <strong className="font-semibold text-[var(--ink)]">Max</strong>.
-                  I have spent 4+ years building production systems for hiring, revenue intelligence,
-                  creator platforms and commerce. I currently work as a Senior Software Engineer at Hivemind AI.
-                </p>
-                <p>
-                  My focus is the layer between LLMs and real systems: MCP servers, typed tool contracts,
-                  structured outputs, and human approval flows. I also build live voice interviews,
-                  multi-tenant backends, and frontends that are fast and accessible.
-                </p>
-                <p>I speak Arabic natively and English professionally, with elementary French and Spanish.</p>
-                <div className="grid gap-4 pt-4 sm:grid-cols-2">
+            <div className="grid gap-6 lg:grid-cols-[1.1fr_.9fr] lg:gap-10">
+              <div data-reveal className="card p-6 text-[17px] leading-relaxed text-[var(--muted)] sm:p-9">
+                <div className="space-y-5">
+                  <p>
+                    Most people call me <strong className="font-semibold text-white">Max</strong>.
+                    I have spent 4+ years building production systems for hiring, revenue intelligence,
+                    creator platforms and commerce. I currently work as a Senior Software Engineer at Hivemind AI.
+                  </p>
+                  <p>
+                    My focus is the layer between LLMs and real systems: MCP servers, typed tool contracts,
+                    structured outputs, and human approval flows. I also build live voice interviews,
+                    multi-tenant backends, and frontends that are fast and accessible.
+                  </p>
+                  <p>I speak Arabic natively and English professionally, with elementary French and Spanish.</p>
+                </div>
+                <div className="mt-8 grid gap-3 sm:grid-cols-2">
                   {principles.map((p) => (
-                    <article key={p.title} className="card card-hover p-6">
-                      <h3 className="font-semibold tracking-tight">{p.title}</h3>
-                      <p className="mt-2 text-[15px] leading-relaxed text-[var(--muted)]">{p.text}</p>
+                    <article key={p.title} className="rounded-2xl bg-white/[.04] p-5">
+                      <h3 className="text-[15px] font-semibold tracking-tight text-white">{p.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed">{p.text}</p>
                     </article>
                   ))}
                 </div>
               </div>
-              <aside data-reveal className="card h-fit p-7 sm:p-9">
+              <aside data-reveal className="card h-fit p-6 sm:p-9">
                 <h3 className="text-lg font-semibold tracking-tight">Quick facts</h3>
-                <dl className="mt-6 space-y-0 text-[15px]">
+                <dl className="mt-4 text-[15px]">
                   {[
                     ["Based in", "Cairo, Egypt"],
                     ["Working", "Remote, worldwide"],
@@ -214,52 +208,51 @@ export default function Home() {
                     ["Languages", "Arabic, English, French, Spanish"],
                     ["Certifications", "Udacity React and Web Development, 2022"],
                   ].map(([k, v]) => (
-                    <div key={k} className="flex flex-col gap-0.5 border-b border-[var(--line)] py-4 last:border-0 min-[440px]:flex-row min-[440px]:items-baseline min-[440px]:justify-between min-[440px]:gap-8">
-                      <dt className="shrink-0 text-[var(--faint)]">{k}</dt>
-                      <dd className="font-medium min-[440px]:text-right">{v}</dd>
+                    <div key={k} className="border-b border-[var(--line)] py-4 last:border-0">
+                      <dt className="text-[13px] font-medium uppercase tracking-wide text-[var(--faint)]">{k}</dt>
+                      <dd className="mt-1 font-medium">{v}</dd>
                     </div>
                   ))}
                 </dl>
-                <Link href="/resume" className="btn btn-dark mt-7 w-full px-6">View or download resume</Link>
+                <Link href="/resume" className="btn btn-dark mt-6 w-full">View or download resume</Link>
               </aside>
             </div>
           </div>
         </section>
 
         {/* Contact */}
-        <section id="contact" className="scroll-mt-28 bg-[var(--dark)] text-white">
-          <div className="relative mx-auto max-w-6xl overflow-hidden px-5 py-24 sm:px-8 sm:py-32">
-            <div aria-hidden className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#0d7a5f] opacity-25 blur-[120px]" />
+        <section id="contact" className="scroll-mt-24 px-3 pb-6 sm:px-6">
+          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/10 bg-[var(--panel)] px-6 py-14 sm:px-12 sm:py-20">
+            <div aria-hidden className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[rgba(52,211,153,.18)] blur-[100px]" />
             <div className="relative">
-              <p data-reveal className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#5fc9ae]">
-                <span aria-hidden className="h-px w-8 bg-[#5fc9ae]" />
-                Contact
-              </p>
-              <h2 data-reveal className="mt-5 max-w-2xl text-[clamp(2.2rem,6vw,3.6rem)] font-semibold leading-[1.06] tracking-tight">
+              <p data-reveal className="text-[12.5px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Contact</p>
+              <h2 data-reveal className="mt-3 max-w-2xl text-[clamp(2rem,7vw,3.4rem)] font-semibold leading-[1.08] tracking-tight">
                 Let us build something reliable.
               </h2>
-              <p data-reveal className="mt-5 max-w-xl text-lg leading-relaxed text-white/65">
+              <p data-reveal className="mt-4 max-w-xl text-[17px] leading-relaxed text-[var(--muted)]">
                 If you are hiring, or building an AI product that needs agent tooling you can trust,
                 send me an email. I reply to recruiters, hiring managers and clients.
               </p>
-              <div data-reveal className="mt-10 flex flex-wrap gap-3">
-                <a href={`mailto:${profile.email}`} className="btn bg-white px-7 text-[var(--ink)] hover:bg-[#e9ebe7]">Send email</a>
+              <div data-reveal className="mt-9 grid gap-3 sm:flex sm:flex-wrap">
+                <a href={`mailto:${profile.email}`} className="btn btn-dark">Send email</a>
                 <CopyEmail dark />
-                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn border border-white/25 bg-white/5 px-7 text-white hover:bg-white/10">LinkedIn</a>
-                <a href={profile.github} target="_blank" rel="noreferrer" className="btn border border-white/25 bg-white/5 px-7 text-white hover:bg-white/10">GitHub</a>
+                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-light">LinkedIn</a>
+                <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-light">GitHub</a>
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="bg-[var(--dark)] text-white/50">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 border-t border-white/10 px-5 py-8 text-sm sm:flex-row sm:items-center sm:px-8">
+      <footer className="pb-36 text-sm text-[var(--faint)] md:pb-10">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-5 py-8 sm:flex-row sm:items-center sm:px-8">
           <p>Copyright {new Date().getFullYear()} Mohamed Azab, Cairo, Egypt</p>
           <p>Built with Next.js and TypeScript</p>
-          <a href="#top" className="inline-flex min-h-11 items-center text-white/70 transition-colors hover:text-white">Back to top</a>
+          <a href="#top" className="inline-flex min-h-11 items-center text-[var(--muted)] hover:text-white">Back to top</a>
         </div>
       </footer>
+
+      <BottomTabs />
     </>
   );
 }
