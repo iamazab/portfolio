@@ -13,8 +13,8 @@ export const profile = {
 export const stats = [
   { value: 140, suffix: "+", label: "Tools built into one marketing product" },
   { value: 25, suffix: "+", label: "AI tools built for a hiring platform" },
-  { value: 60, suffix: "%", label: "Faster responses after my rebuild at RocketDevs" },
-  { value: 40, suffix: "%+", label: "Faster page loads on Hivemind's busiest screens" },
+  { value: 60, suffix: "%", label: "Faster API responses at RocketDevs, up to" },
+  { value: 40, suffix: "%+", label: "Faster server response on Hivemind's busiest pages" },
 ];
 
 export const cases = [
@@ -26,15 +26,15 @@ export const cases = [
     tag: "AI agents, human approval",
     headline:
       "An agent can prepare an assessment or a hiring pipeline from a plain request, but nothing reaches the database until a person approves it.",
-    body: "I built a server that gives AI agents 25 typed tools for hiring work. Every change is staged, shown as a preview, and only committed when a human approves it. Agents can draft as much as they like, and production data stays under human control.",
+    body: "I built a server that gives AI agents 25+ typed tools for hiring work. Every change is staged, shown as a preview, and only committed when a human approves it. Agents can draft as much as they like, and production data stays under human control.",
     points: [
-      "25 typed tools with checked, structured outputs",
+      "25+ typed tools with checked, structured outputs",
       "Stage, preview and approve before any database write",
       "A record of every decision: model, prompt and override",
       "A human review step for automated rejections in the EU and UK",
     ],
     stack: ["TypeScript", "MCP", "OpenAI API", "Redis", "Hasura", "PostgreSQL"],
-    metric: "25 tools, every write approved by a person",
+    metric: "25+ tools, every write approved by a person",
   },
   {
     id: "02",
@@ -62,16 +62,16 @@ export const cases = [
     tag: "Voice AI, hiring",
     headline:
       "Candidates are interviewed by voice AI, the conversation is transcribed as it happens, and every answer is scored the same way.",
-    body: "I built core features of a hiring platform used by several enterprise clients: live voice interviews, candidate pipelines, skills assessments and a drag-and-drop builder for hiring steps. The platform scores UK public sector candidates on the Civil Service scale, and the candidate pages meet WCAG 2.2 AA.",
+    body: "I built core features of a hiring platform used by several enterprise clients: live voice interviews, candidate pipelines, skills assessments and a node-based builder for hiring steps. The platform scores UK public sector candidates on the Civil Service scale, and the candidate pages meet WCAG 2.2 AA.",
     points: [
       "Live voice interviews with real-time transcription",
       "One workspace per client, with access control",
-      "Page loads made more than 40% faster",
+      "Server response 40%+ faster on the busiest routes",
       "Candidate pages that pass WCAG 2.2 AA",
       "Retries and recovery so an outage does not strand a candidate",
     ],
     stack: ["Next.js", "React", "Express", "VAPI", "PostgreSQL", "AWS Lambda"],
-    metric: "Used by enterprise clients, pages 40% faster",
+    metric: "Used by enterprise clients, 40%+ faster server response",
   },
   {
     id: "04",
@@ -83,7 +83,7 @@ export const cases = [
       "Booking, payments and dashboards for people who sell their time and work online, launched with no blocking issues.",
     body: "At Creatorfy I built the Stripe and Streamlabs connection flows, a booking calendar that handles time zones and daily limits correctly, and the dashboards creators use every day. At Bit68 I delivered more than five production sites for e-commerce, SaaS and marketing clients, and built a shared component library that made new interfaces 40% faster to build.",
     points: [
-      "Stripe connect, disconnect and checkout flows",
+      "Stripe and Streamlabs connect and disconnect flows",
       "A booking calendar that handles time zones and daily limits",
       "More than five production sites delivered",
       "A shared component library that cut UI setup time by 40%",

@@ -136,7 +136,7 @@ export default function Home() {
               <div data-reveal>
                 <p className="prose">
                   Most people call me Max. I am a senior software engineer at Hivemind AI, where I work on an AI hiring
-                  platform and the tools its agents use. Before that I spent two years on marketing data at RocketDevs,
+                  platform and the tools its agents use. Before that, close to two years on marketing data at RocketDevs,
                   and before that I built booking, payments and dashboards for a creator platform.
                 </p>
                 <p className="prose mt-5">
@@ -160,7 +160,7 @@ export default function Home() {
                     ["Based in", "Cairo, Egypt"],
                     ["Working", "Remote, worldwide"],
                     ["Education", "B.Sc. Computer Science, Menofia University"],
-                    ["Languages", "Arabic, English, French, Spanish"],
+                    ["Languages", "Arabic (native), English (professional), French and Spanish (elementary)"],
                     ["Certifications", "Udacity React and Web Development, 2022"],
                   ].map(([k, v]) => (
                     <div key={k} className="fact">
