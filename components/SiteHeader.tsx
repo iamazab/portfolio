@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useActiveSection } from "./motion";
-import { ThemeToggle } from "./ThemeToggle";
+import { useEffect, useRef, useState } from "react";
+import { useSectionState } from "./hooks";
+import { ArrowUpRight } from "./icons";
 
 const links = [
   ["Work", "#work", "work"],
@@ -13,43 +13,49 @@ const links = [
 ] as const;
 
 export function SiteHeader() {
-  const active = useActiveSection();
-  const [scrolled, setScrolled] = useState(false);
+  const { active, scrolled, atBottom } = useSectionState();
+  const [hidden, setHidden] = useState(false);
+  const last = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
+    const onScroll = () => {
+      const y = window.scrollY;
+      const down = y > last.current + 6;
+      const up = y < last.current - 6;
+      if (down && y > 420) setHidden(true);
+      else if (up) setHidden(false);
+      last.current = y;
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <>
-      <div aria-hidden className="scroll-progress" />
-      <header data-scrolled={scrolled ? "true" : "false"} className="site-header no-print">
-        <div className="shell flex h-14 items-center justify-between gap-4">
-          <a href="#top" className="flex min-h-11 min-w-0 items-center gap-3">
+      <div aria-hidden className="progress" />
+      <header
+        className="site-header no-print"
+        data-scrolled={scrolled ? "true" : "false"}
+        data-hidden={hidden && !atBottom ? "true" : "false"}
+      >
+        <div className="shell flex h-16 items-center justify-between gap-4">
+          <a href="#top" className="flex min-h-11 items-center gap-3" aria-label="Mohamed Azab, back to top">
             <span className="mark">MA</span>
-            <span className="min-w-0 leading-tight">
-              <span className="block truncate text-[15px] font-medium tracking-[-0.01em]">Mohamed Azab</span>
-              <span className="mono hidden text-[var(--ink-3)] sm:block">Software engineer</span>
-            </span>
+            <span className="mono hidden text-[var(--ink-2)] sm:block">Mohamed Azab</span>
           </a>
 
           <nav aria-label="Primary" className="hidden items-center md:flex">
             {links.map(([label, href, id]) => (
-              <a key={id} href={href} data-active={active === id ? "true" : "false"} className="nav-link">
+              <a key={id} href={href} className="nav-link" data-active={active === id ? "true" : "false"}>
                 {label}
               </a>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <Link href="/resume" className="btn btn-solid !min-h-10 !px-4 !text-[14px]">
-              Resume
-            </Link>
-          </div>
+          <Link href="/resume" className="btn btn-ghost !min-h-10 !px-4 !text-[14px]" data-magnetic>
+            Resume
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </header>
     </>

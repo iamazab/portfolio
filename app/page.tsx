@@ -1,170 +1,199 @@
 import Link from "next/link";
-import { expertise, principles, profile, stats, timeline } from "@/lib/data";
-import { MotionLayer } from "@/components/motion";
+import { cases, expertise, principles, profile, stats, timeline } from "@/lib/data";
+import { MotionRoot } from "@/components/MotionRoot";
+import { Intro } from "@/components/Intro";
+import { Cursor } from "@/components/Cursor";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BottomTabs } from "@/components/BottomTabs";
-import { WorkIndex } from "@/components/WorkIndex";
 import { CopyEmail } from "@/components/CopyEmail";
 import { ArrowDown, ArrowUpRight } from "@/components/icons";
 
-function SectionHead({ index, label, title, intro }: { index: string; label: string; title: string; intro?: string }) {
+const stack = ["TypeScript", "React", "Next.js", "Node.js", "MCP", "OpenAI", "VAPI", "PostgreSQL", "Hasura", "AWS Lambda", "Redis", "GraphQL"];
+
+function Eyebrow({ index, children }: { index: string; children: React.ReactNode }) {
   return (
-    <header data-reveal className="mb-10 sm:mb-14">
+    <div className="lg:sticky lg:top-28 lg:self-start">
       <p className="mono flex items-center gap-3 text-[var(--ink-3)]">
         <span>{index}</span>
-        <span aria-hidden className="h-px w-8 bg-[var(--rule-strong)]" />
-        <span>{label}</span>
+        <span aria-hidden className="h-px w-6 bg-[var(--accent)]" />
+        <span>{children}</span>
       </p>
-      <h2 className="display mt-4 max-w-[18ch] text-[clamp(2rem,6vw,3.25rem)] balance">{title}</h2>
-      {intro ? <p className="pretty mt-4 max-w-xl text-[var(--ink-2)]">{intro}</p> : null}
-    </header>
+    </div>
   );
 }
-
-const stack = ["TypeScript", "React", "Next.js", "Node.js", "MCP", "OpenAI", "VAPI", "PostgreSQL", "Hasura", "AWS Lambda", "Redis", "GraphQL"];
 
 export default function Home() {
   return (
     <>
-      <MotionLayer />
-      <a
-        href="#work"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-[var(--ink)] focus:px-5 focus:py-2.5 focus:text-[var(--paper)]"
-      >
+      <Intro />
+      <MotionRoot />
+      <Cursor />
+      <a href="#work" className="sr-only sr-focus focus:not-sr-only focus:rounded-full focus:bg-[var(--accent)] focus:px-5 focus:py-3 focus:text-[var(--accent-ink)]">
         Skip to work
       </a>
 
       <SiteHeader />
 
       <main id="top">
-        {/* ---------- hero ---------- */}
-        <section className="relative overflow-hidden pt-28 sm:pt-36 lg:pt-40">
-          <div className="shell">
-            <p data-reveal className="mono flex flex-wrap items-center gap-x-3 gap-y-1 text-[var(--ink-3)]">
-              <span className="pulse" aria-hidden />
-              <span>Available for remote roles</span>
-              <span aria-hidden className="hidden h-px w-6 bg-[var(--rule-strong)] sm:block" />
+        {/* ---------------- hero ---------------- */}
+        <section className="hero">
+          <div aria-hidden className="hero-glow" />
+          <div aria-hidden className="hero-field">
+            <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+              {Array.from({ length: 26 }).map((_, i) => (
+                <line key={i} x1="0" x2="1440" y1={34 + i * 34} y2={34 + i * 34} />
+              ))}
+            </svg>
+          </div>
+
+          <div className="shell hero-inner">
+            <p data-hero-fade className="hero-meta mono">
+              <span className="flex items-center gap-2 text-[var(--ink-2)]">
+                <span className="live" aria-hidden />
+                Available for remote roles
+              </span>
+              <span className="dot" aria-hidden />
               <span>Cairo, Egypt</span>
             </p>
 
-            <div className="mt-7 grid gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-              <div>
-                <h1 data-reveal className="display text-[clamp(2.65rem,8.4vw,5.1rem)] balance">
-                  I build the layer between language models and <em>real systems</em>.
-                </h1>
-                <p data-reveal style={{ "--d": "90ms" } as React.CSSProperties} className="lede pretty mt-7 max-w-[46ch]">
-                  I am Mohamed Azab, a full-stack engineer with four years in production software. MCP servers with 140+
-                  typed tools, a voice AI hiring platform used by enterprise clients, and TypeScript products that ship.
-                </p>
-                <div data-reveal style={{ "--d": "160ms" } as React.CSSProperties} className="mt-9 flex flex-wrap gap-3">
-                  <a href="#work" className="btn btn-solid">
-                    See the work
-                    <ArrowDown className="h-4 w-4" />
-                  </a>
-                  <a href="#contact" className="btn btn-ghost">
-                    Get in touch
-                  </a>
-                </div>
-              </div>
+            <h1 className="hero-title display mt-7 max-w-[19ch]">
+              <span className="mask">
+                <span>I build the layer</span>
+              </span>
+              <span className="mask">
+                <span>between language</span>
+              </span>
+              <span className="mask">
+                <span>models and</span>
+              </span>
+              <span className="mask">
+                <span className="outline">real systems.</span>
+              </span>
+            </h1>
 
-              {/* Status card: plain facts, no invented dashboard */}
-              <aside data-reveal style={{ "--d": "220ms" } as React.CSSProperties} className="status-card px-5 py-2 sm:px-7 sm:py-3">
-                <div className="status-row">
-                  <p className="mono text-[var(--ink-3)]">Now</p>
-                  <p className="text-[15px] leading-snug">Senior Software Engineer at Hivemind AI</p>
-                </div>
-                <div className="status-row">
-                  <p className="mono text-[var(--ink-3)]">Focus</p>
-                  <p className="text-[15px] leading-snug">Agent tooling, MCP servers, voice AI, full-stack TypeScript</p>
-                </div>
-                <div className="status-row">
-                  <p className="mono text-[var(--ink-3)]">Based</p>
-                  <p className="text-[15px] leading-snug">Cairo, Egypt. Working remotely, worldwide.</p>
-                </div>
-                <div className="status-row">
-                  <p className="mono text-[var(--ink-3)]">Shipped</p>
-                  <p className="text-[15px] leading-snug">140+ typed MCP tools, 20+ AWS Lambdas, WCAG 2.2 AA interfaces</p>
-                </div>
-                <div className="status-row !grid-cols-1">
-                  <a
-                    href={profile.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group inline-flex min-h-9 items-center gap-2 py-1 text-[14px] font-medium text-[var(--ink)]"
-                  >
-                    github.com/iamazab
-                    <ArrowUpRight className="h-4 w-4 text-[var(--ink-3)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </a>
-                </div>
-              </aside>
+            <div className="mt-9 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+              <p data-hero-fade className="lede pretty max-w-[48ch]">
+                I am Mohamed Azab, a full-stack engineer with four years in production software. MCP servers with 140+
+                typed tools, a voice AI hiring platform used by enterprise clients, and TypeScript products that ship.
+              </p>
+              <div data-hero-fade className="flex flex-wrap gap-3">
+                <a href="#work" className="btn btn-solid" data-magnetic>
+                  See the work
+                  <ArrowDown className="h-4 w-4" />
+                </a>
+                <a href="#contact" className="btn btn-ghost" data-magnetic>
+                  Get in touch
+                </a>
+              </div>
             </div>
 
-            {/* proof strip */}
-            <dl data-reveal className="proof mt-16 sm:mt-20">
+            <dl className="stats mt-16 sm:mt-20">
               {stats.map((s) => (
-                <div key={s.label}>
-                  <dt className="max-w-[22ch] text-[14px] leading-snug text-[var(--ink-2)]">{s.label}</dt>
-                  <dd className="proof-num">
+                <div key={s.label} data-reveal>
+                  <dd className="stat-num">
                     <span data-count={s.value}>0</span>
-                    <span className="text-[var(--accent)]">{s.suffix}</span>
+                    <span className="suffix">{s.suffix}</span>
                   </dd>
+                  <dt className="mt-3 max-w-[24ch] text-[13.5px] leading-snug text-[var(--ink-2)]">{s.label}</dt>
                 </div>
               ))}
             </dl>
           </div>
 
-          {/* stack marquee */}
-          <div className="mt-14 border-y border-[var(--rule)] py-3.5 sm:mt-20">
-            <div className="marquee">
-              <div className="marquee-track">
-                {[0, 1].map((copy) => (
-                  <ul key={copy} className="flex items-center gap-9 pr-9" aria-hidden={copy === 1}>
-                    {stack.map((s) => (
-                      <li key={`${copy}-${s}`} className="mono flex items-center gap-9 text-[var(--ink-3)]">
-                        {s}
-                        <span aria-hidden className="h-1 w-1 rounded-full bg-[var(--rule-strong)]" />
-                      </li>
-                    ))}
-                  </ul>
-                ))}
-              </div>
+          <div className="marquee mt-16 sm:mt-20" aria-hidden>
+            <div className="marquee-track">
+              {[0, 1].map((copy) => (
+                <div key={copy} className="flex">
+                  {stack.map((s) => (
+                    <span key={`${copy}-${s}`} className="marquee-item mono">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* ---------- work ---------- */}
-        <section id="work" className="shell scroll-mt-24 py-20 sm:py-28">
-          <SectionHead
-            index="01"
-            label="Selected work"
-            title="Four systems, and what they changed"
-            intro="Each one is a problem I owned end to end. Open a row for the details and the numbers."
-          />
-          <WorkIndex />
-          <p data-reveal className="mt-8 max-w-xl text-[15px] leading-relaxed text-[var(--ink-2)]">
-            Most of this work lives in private company repositories. Public code, including this site, is on{" "}
-            <a href={profile.github} target="_blank" rel="noreferrer" className="link-underline font-medium text-[var(--ink)]">
-              github.com/iamazab
-            </a>
-            .
-          </p>
+        {/* ---------------- work ---------------- */}
+        <section id="work" className="section scroll-mt-20">
+          <div className="shell">
+            <div className="section-head">
+              <Eyebrow index="01">Selected work</Eyebrow>
+              <div>
+                <h2 className="section-title max-w-[22ch]">Four systems, and what they changed</h2>
+                <p className="pretty mt-4 max-w-[46ch] text-[var(--ink-2)]">
+                  Each one is a problem I owned end to end. Scroll across for the details and the numbers.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="rail-wrap">
+            <div className="rail-stage">
+              <div className="rail-top shell">
+                <div className="flex items-center justify-between gap-4">
+                  <p className="mono text-[var(--ink-3)]">Selected work</p>
+                  <p className="mono text-[var(--ink-3)]">04 projects, 2022 to now</p>
+                </div>
+                <div className="rail-progress" aria-hidden>
+                  <span className="rail-progress-fill" />
+                </div>
+              </div>
+              <div className="rail lg:pl-[max(48px,calc((100vw-1320px)/2+48px))]">
+                {cases.map((c) => (
+                  <article key={c.id} className="project" data-cursor>
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="project-index">{c.id}</span>
+                      <span className="project-metric">{c.metric}</span>
+                    </div>
+                    <h3 className="project-title">{c.title}</h3>
+                    <p className="project-org mono">{c.org} · {c.period}</p>
+                    <p className="project-body pretty">{c.headline}</p>
+                    <ul className="project-points">
+                      {c.points.slice(0, 3).map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                    <ul className="project-foot">
+                      {c.stack.slice(0, 4).map((s) => (
+                        <li key={s} className="chip">
+                          {s}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="shell mt-10">
+            <p className="max-w-[52ch] text-[15px] leading-relaxed text-[var(--ink-2)]">
+              Most of this work lives in private company repositories. Public code, including this site, is on{" "}
+              <a href={profile.github} target="_blank" rel="noreferrer" className="underline">
+                github.com/iamazab
+              </a>
+              .
+            </p>
+          </div>
         </section>
 
-        {/* ---------- skills ---------- */}
-        <section id="skills" className="scroll-mt-24 border-t border-[var(--rule)] bg-[var(--paper-2)]">
-          <div className="shell py-20 sm:py-28">
-            <SectionHead index="02" label="Skills" title="What I work with" />
-            <div className="skill-grid" data-reveal>
+        {/* ---------------- skills ---------------- */}
+        <section id="skills" className="section scroll-mt-20 border-t border-[var(--line)]">
+          <div className="shell">
+            <div className="section-head">
+              <Eyebrow index="02">Skills</Eyebrow>
+              <h2 className="section-title">What I work with</h2>
+            </div>
+            <div className="skill-grid">
               {expertise.map((group) => (
-                <article key={group.key} className="skill-cell">
-                  <h3 className="display text-[1.55rem]">{group.label}</h3>
-                  <p className="pretty mt-2.5 max-w-[42ch] text-[15px] leading-relaxed text-[var(--ink-2)]">{group.blurb}</p>
-                  <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-2 text-[14.5px] text-[var(--ink-2)]">
+                <article key={group.key} className="skill-group" data-reveal>
+                  <h3 className="text-[19px] font-medium tracking-[-0.02em]">{group.label}</h3>
+                  <p className="pretty mt-2 max-w-[44ch] text-[15px] leading-relaxed text-[var(--ink-2)]">{group.blurb}</p>
+                  <ul className="skill-list mt-4">
                     {group.items.map((item) => (
-                      <li key={item} className="flex items-center gap-3">
-                        <span aria-hidden className="h-1 w-1 rounded-full bg-[var(--rule-strong)]" />
-                        {item}
-                      </li>
+                      <li key={item}>{item}</li>
                     ))}
                   </ul>
                 </article>
@@ -173,30 +202,38 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------- experience ---------- */}
-        <section id="experience" className="shell scroll-mt-24 py-20 sm:py-28">
-          <SectionHead index="03" label="Experience" title="Where I have worked" />
-          <ol data-reveal>
-            {timeline.map((t) => (
-              <li key={`${t.org}-${t.period}`} className="exp-row">
-                <p className="mono pt-1 text-[var(--ink-3)]">{t.period}</p>
-                <div>
-                  <h3 className="text-[17px] font-medium tracking-[-0.01em]">
-                    {t.role} <span className="exp-org text-[var(--ink-2)]">at {t.org}</span>
-                  </h3>
-                  <p className="mt-0.5 text-[13.5px] text-[var(--ink-3)]">{t.place}</p>
-                  <p className="pretty mt-2.5 max-w-[62ch] text-[15px] leading-relaxed text-[var(--ink-2)]">{t.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        {/* ---------------- experience ---------------- */}
+        <section id="experience" className="section scroll-mt-20 border-t border-[var(--line)]">
+          <div className="shell">
+            <div className="section-head">
+              <Eyebrow index="03">Experience</Eyebrow>
+              <h2 className="section-title">Where I have worked</h2>
+            </div>
+            <ol>
+              {timeline.map((t) => (
+                <li key={`${t.org}-${t.period}`} className="row" data-reveal>
+                  <p className="mono pt-1 text-[var(--ink-3)]">{t.period}</p>
+                  <div>
+                    <h3 className="text-[18px] font-medium tracking-[-0.02em]">
+                      {t.role} <span className="row-org text-[var(--ink-2)]">at {t.org}</span>
+                    </h3>
+                    <p className="mt-1 text-[13px] text-[var(--ink-3)]">{t.place}</p>
+                    <p className="pretty mt-2.5 max-w-[62ch] text-[15px] leading-relaxed text-[var(--ink-2)]">{t.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
-        {/* ---------- about ---------- */}
-        <section id="about" className="scroll-mt-24 border-t border-[var(--rule)] bg-[var(--paper-2)]">
-          <div className="shell py-20 sm:py-28">
-            <SectionHead index="04" label="About" title="How I work" />
-            <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
+        {/* ---------------- about ---------------- */}
+        <section id="about" className="section scroll-mt-20 border-t border-[var(--line)]">
+          <div className="shell">
+            <div className="section-head">
+              <Eyebrow index="04">About</Eyebrow>
+              <h2 className="section-title">How I work</h2>
+            </div>
+            <div className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-20">
               <div data-reveal>
                 <div className="space-y-5 text-[16.5px] leading-relaxed text-[var(--ink-2)]">
                   <p className="pretty">
@@ -211,10 +248,9 @@ export default function Home() {
                   </p>
                   <p className="pretty">I speak Arabic natively and English professionally, with elementary French and Spanish.</p>
                 </div>
-
-                <ol className="mt-10 border-t border-[var(--rule)]">
+                <ol className="mt-10 border-t border-[var(--line)]">
                   {principles.map((p, i) => (
-                    <li key={p.title} className="grid gap-2 border-b border-[var(--rule)] py-5 sm:grid-cols-[36px_1fr] sm:gap-5">
+                    <li key={p.title} className="grid gap-2 border-b border-[var(--line)] py-5 sm:grid-cols-[40px_1fr] sm:gap-6">
                       <span className="mono pt-1 text-[var(--ink-3)]">{String(i + 1).padStart(2, "0")}</span>
                       <div>
                         <h3 className="text-[16px] font-medium">{p.title}</h3>
@@ -225,70 +261,67 @@ export default function Home() {
                 </ol>
               </div>
 
-              <aside data-reveal style={{ "--d": "80ms" } as React.CSSProperties} className="h-fit">
-                <div className="status-card overflow-hidden">
-                  <p className="mono border-b border-[var(--rule)] px-5 py-3.5 text-[var(--ink-3)] sm:px-6">Quick facts</p>
-                  <dl className="px-5 sm:px-6">
-                    {[
-                      ["Based in", "Cairo, Egypt"],
-                      ["Working", "Remote, worldwide"],
-                      ["Focus", "AI agents, MCP, full-stack TypeScript"],
-                      ["Education", "B.Sc. Computer Science, Menofia University"],
-                      ["Languages", "Arabic, English, French, Spanish"],
-                      ["Certifications", "Udacity React and Web Development, 2022"],
-                    ].map(([k, v]) => (
-                      <div key={k} className="border-b border-[var(--rule)] py-4 last:border-0">
-                        <dt className="mono text-[var(--ink-3)]">{k}</dt>
-                        <dd className="mt-1 text-[15px] leading-snug">{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <div className="border-t border-[var(--rule)] p-4">
-                    <Link href="/resume" className="btn btn-solid w-full">
-                      View the resume
-                    </Link>
-                  </div>
+              <aside data-reveal className="h-fit border border-[var(--line)] bg-[var(--base-2)]">
+                <p className="mono border-b border-[var(--line)] px-5 py-3.5 text-[var(--ink-3)]">Quick facts</p>
+                <dl className="px-5">
+                  {[
+                    ["Based in", "Cairo, Egypt"],
+                    ["Working", "Remote, worldwide"],
+                    ["Focus", "AI agents, MCP, full-stack TypeScript"],
+                    ["Education", "B.Sc. Computer Science, Menofia University"],
+                    ["Languages", "Arabic, English, French, Spanish"],
+                    ["Certifications", "Udacity React and Web Development, 2022"],
+                  ].map(([k, v]) => (
+                    <div key={k} className="border-b border-[var(--line)] py-4 last:border-0">
+                      <dt className="mono text-[var(--ink-3)]">{k}</dt>
+                      <dd className="mt-1 text-[15px] leading-snug">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="border-t border-[var(--line)] p-4">
+                  <Link href="/resume" className="btn btn-ghost w-full">
+                    View the resume
+                  </Link>
                 </div>
               </aside>
             </div>
           </div>
         </section>
 
-        {/* ---------- contact ---------- */}
-        <section id="contact" className="shell scroll-mt-24 py-20 sm:py-28">
-          <div data-reveal>
-            <p className="mono flex items-center gap-3 text-[var(--ink-3)]">
-              <span>05</span>
-              <span aria-hidden className="h-px w-8 bg-[var(--rule-strong)]" />
-              <span>Contact</span>
-            </p>
-            <h2 className="display mt-5 max-w-[20ch] text-[clamp(2.2rem,7vw,4rem)] balance">
-              Hiring, or building something with agents? <em>Let us talk.</em>
-            </h2>
-            <p className="pretty mt-5 max-w-xl text-[var(--ink-2)]">
-              I answer recruiters, hiring managers and clients directly. Email is the fastest way to reach me.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a href={`mailto:${profile.email}`} className="btn btn-solid">
-                Send email
-                <ArrowUpRight className="h-4 w-4" />
+        {/* ---------------- contact ---------------- */}
+        <section id="contact" className="section scroll-mt-20 border-t border-[var(--line)]">
+          <div className="shell">
+            <div className="section-head">
+              <Eyebrow index="05">Contact</Eyebrow>
+              <h2 className="section-title max-w-[18ch]">
+                Hiring, or building something with agents?
+              </h2>
+            </div>
+            <div data-reveal>
+              <a href={`mailto:${profile.email}`} className="contact-mail" data-magnetic>
+                {profile.email}
               </a>
-              <CopyEmail />
-              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost">
-                LinkedIn
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-              <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-ghost">
-                GitHub
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <CopyEmail />
+                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost" data-magnetic>
+                  LinkedIn
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-ghost" data-magnetic>
+                  GitHub
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+              <p className="pretty mt-8 max-w-[46ch] text-[15px] leading-relaxed text-[var(--ink-2)]">
+                I answer recruiters, hiring managers and clients directly. Email is the fastest way to reach me.
+              </p>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-[var(--rule)] pb-28 md:pb-0">
-        <div className="shell flex flex-col items-start justify-between gap-3 py-8 text-[13.5px] text-[var(--ink-3)] sm:flex-row sm:items-center">
+      <footer className="border-t border-[var(--line)] pb-28 md:pb-0">
+        <div className="shell flex flex-col items-start justify-between gap-3 py-8 text-[13px] text-[var(--ink-3)] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Mohamed Azab, Cairo, Egypt</p>
           <p className="mono">Next.js · TypeScript</p>
           <a href="#top" className="inline-flex min-h-11 items-center text-[var(--ink-2)] hover:text-[var(--ink)]">

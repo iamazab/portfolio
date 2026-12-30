@@ -1,14 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const display = Instrument_Serif({
+const grotesk = Instrument_Sans({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-display",
+  variable: "--font-grotesk",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 const jet = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jet", display: "swap" });
 
@@ -22,17 +20,7 @@ export const metadata: Metadata = {
   title,
   description,
   applicationName: "Mohamed Azab",
-  keywords: [
-    "Mohamed Azab",
-    "AI agents",
-    "MCP",
-    "Model Context Protocol",
-    "TypeScript",
-    "Next.js",
-    "Node.js",
-    "full-stack engineer",
-    "Cairo",
-  ],
+  keywords: ["Mohamed Azab", "AI agents", "MCP", "Model Context Protocol", "TypeScript", "Next.js", "Node.js", "full-stack engineer", "Cairo"],
   authors: [{ name: "Mohamed Azab", url: "https://github.com/iamazab" }],
   creator: "Mohamed Azab",
   alternates: { canonical: "/" },
@@ -52,10 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f1e9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0e0c" },
-  ],
+  themeColor: "#08090a",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -74,20 +59,13 @@ const jsonLd = {
   alumniOf: { "@type": "CollegeOrUniversity", name: "Menofia University" },
 };
 
-// Runs before paint so the first frame already has the right palette.
-const themeScript = `(function(){try{var s=localStorage.getItem("theme");var t=s==="light"||s==="dark"?s:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${display.variable} ${jet.variable}`}
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="en" className={`${grotesk.variable} ${jet.variable}`}>
       <body>
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}.mask>span{transform:none!important}`}</style>
+        </noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
       </body>
